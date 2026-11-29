@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grand Café · Tortas autorais</title>
+<meta name="description" content="Catálogo de tortas autorais do Grand Café, em Salvador. Escolha sua torta e faça o pedido pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://grandcafeofertas.github.io/tortas/">
+<meta property="og:site_name" content="Grand Café">
+<meta property="og:title" content="Grand Café · Tortas autorais">
+<meta property="og:description" content="Catálogo de encomendas. Escolha sua torta e faça o pedido pelo WhatsApp.">
+<meta property="og:image" content="https://grandcafeofertas.github.io/tortas/og-capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: ateliê de cacau — chão de barro claro, faixa de cacau no topo com o logo original, régua de doçura como fio condutor, tortas em cartões de ficha de produto agrupados por família, encomenda ao final.
+   Direção A "Cacau de origem", alinhada ao manual de marca. Visual único (claro) por escolha. */
+:root{
+  --cacau:#3a2418; --terracota:#b4532a; --folha:#4f6b3a; --barro:#efe4d6;
+  --cafe:#4a2118; --caramelo:#ba7229;
+  --leite:#fbf7f1; --papel:#f7f0e6; --linha:#dccbb5; --suave:#6f5546;
+  --f-title:"Young Serif", Georgia, "Times New Roman", serif;
+  --f-text:"Work Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--barro)}
+body{margin:0; background:var(--barro); color:var(--cacau); font-family:var(--f-text); font-size:16px; line-height:1.6}
+.wrap{max-width:1120px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-title); font-weight:400; margin:0; text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--terracota); outline-offset:3px}
+.tag{font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; font-weight:600; color:var(--folha)}
+
+/* topo */
+/* capa: formato Carimbo + foto inteira — a torta Brownie desfocada ocupa o fundo e aparece nítida no selo central, com texto girando */
+.cover{position:relative; overflow:hidden; isolation:isolate; background:var(--cacau); color:var(--leite); min-height:min(880px, 100svh); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(14px,2.4vh,24px); text-align:center; padding-block:48px 56px; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.cover-bg{position:absolute; inset:-40px; z-index:-2; background:url('img/brownie.jpg') center 35%/cover; filter:blur(22px) saturate(.85)}
+.cover::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(58,36,24,.72) 0%, rgba(58,36,24,.35) 45%, rgba(58,36,24,.88) 100%)}
+.cover-logo{width:clamp(110px,11vw,150px); height:auto; display:block}
+.cv-seal{position:relative; width:min(600px, 94vw, 54svh); aspect-ratio:1}
+.cv-seal .ph{position:absolute; inset:9.5%; border-radius:50%; background:url('img/brownie.jpg') center 30%/cover; box-shadow:0 18px 40px rgba(0,0,0,.45), 0 0 0 6px var(--leite)}
+.cv-seal svg{position:absolute; inset:0; width:100%; height:100%}
+.cv-seal text{font-family:var(--f-text); font-weight:600; font-size:4.4px; letter-spacing:1.2px; text-transform:uppercase; fill:var(--leite)}
+@media (prefers-reduced-motion:no-preference){.cv-seal svg{animation:cvspin 60s linear infinite}}
+@keyframes cvspin{to{transform:rotate(360deg)}}
+.cover h1{font-size:clamp(3rem,7vw,5.6rem); line-height:.92; color:var(--leite); letter-spacing:-.01em}
+.cover-sub{font-size:.8rem; letter-spacing:.22em; text-transform:uppercase; color:var(--barro); display:flex; align-items:center; gap:14px}
+.cover-sub::before,.cover-sub::after{content:""; width:36px; height:1px; background:currentColor; opacity:.6}
+@media (max-width:520px){.cover-sub{font-size:.7rem; letter-spacing:.16em}.cover-sub::before,.cover-sub::after{width:18px}}
+
+/* abertura */
+.hero .wrap{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:48px; align-items:center; padding-block:72px 64px}
+.hero-title{font-size:clamp(2.2rem,5vw,3.8rem); line-height:1.04; color:var(--cacau)}
+.hero-title em{font-style:normal; color:var(--terracota)}
+.hero .lede{font-size:1.12rem; color:var(--suave); max-width:42ch; margin:22px 0 28px}
+.hero figure{margin:0; position:relative}
+.hero figure img{display:block; width:100%; max-width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:4px}
+
+.btn{display:inline-flex; align-items:center; gap:10px; background:var(--caramelo); color:#fff; text-decoration:none; padding:14px 24px; border-radius:2px; font-weight:600; font-size:.82rem; letter-spacing:.12em; text-transform:uppercase}
+.btn:hover{background:var(--cafe)}
+.contact{margin-top:14px; font-size:.9rem; color:var(--suave); display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px}
+.contact code{font-family:var(--f-text); color:var(--cacau); font-weight:600; user-select:all}
+.copy{background:none; border:0; border-bottom:1px solid var(--linha); font:inherit; font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--suave); cursor:pointer; padding:2px 0}
+
+/* régua */
+.meter{display:flex; align-items:center; gap:10px; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--suave); font-weight:500}
+.meter .lbl{width:58px}
+.meter .b{display:flex; gap:3px}
+.meter .b i{width:16px; height:6px; border-radius:1px; background:var(--linha)}
+.meter .b i.on{background:var(--terracota)}
+.meter.cacau .b i.on{background:var(--cacau)}
+
+.pillars .wrap{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; padding-block:8px 48px}
+.pillars div{border-top:2px solid var(--terracota); padding-top:14px; min-width:0}
+.pillars b{display:block; font-family:var(--f-title); font-weight:400; font-size:1.3rem; margin-bottom:4px}
+.pillars span{color:var(--suave); font-size:.95rem}
+@media (max-width:760px){.pillars .wrap{grid-template-columns:minmax(0,1fr); gap:20px}}
+.scale{background:var(--papel); border-block:1px solid var(--linha)}
+.scale .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:40px; padding-block:40px; align-items:center}
+.scale h2{font-size:clamp(1.7rem,3.4vw,2.4rem); line-height:1.1}
+.scale p{color:var(--suave); margin-top:10px; max-width:46ch}
+.legend{display:grid; gap:12px}
+.legend .row{display:grid; grid-template-columns:auto minmax(0,1fr); gap:16px; align-items:center}
+.legend .row span{font-size:.92rem; color:var(--cacau)}
+
+/* famílias */
+.family{padding-block:56px 8px}
+.family > .wrap > header{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 24px; margin-bottom:28px; border-bottom:1px solid var(--cacau); padding-bottom:12px}
+.family h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+.family header p{color:var(--suave); max-width:48ch}
+.grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+.card{background:var(--papel); display:flex; flex-direction:column; border-radius:3px; overflow:hidden; min-width:0}
+.card .ph{aspect-ratio:4/3; width:100%; max-width:100%; object-fit:cover; display:block; background:var(--linha)}
+.phw{position:relative}
+.ilus{position:absolute; left:10px; bottom:10px; background:rgba(58,36,24,.78); color:var(--barro); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; padding:4px 8px; border-radius:2px}
+.card .ph.mark{display:flex; align-items:flex-end; padding:18px; background:var(--cacau); color:var(--barro); position:relative; overflow:hidden}
+.card .ph.mark span{position:relative; font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; opacity:.8}
+.card .in{padding:20px 20px 22px; display:flex; flex-direction:column; gap:10px; flex:1}
+.card h3{font-size:1.6rem; line-height:1.08}
+.card .desc{font-size:.94rem; color:var(--suave)}
+.card .meters{display:grid; gap:6px; margin-top:2px}
+.card .prices{margin-top:auto; padding-top:14px; border-top:1px solid var(--linha); display:flex; flex-wrap:wrap; gap:6px 24px; font-variant-numeric:tabular-nums}
+.card .prices div{display:grid}
+.card .prices small{font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--suave)}
+.card .prices strong{font-family:var(--f-title); font-weight:400; font-size:1.4rem; color:var(--caramelo)}
+.card .prices strong.ask{font-family:var(--f-text); font-size:.95rem; font-weight:600; padding-top:6px}
+.badge{align-self:flex-start; background:var(--terracota); color:#fff7ef; font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; padding:4px 8px; border-radius:2px; font-weight:600}
+
+/* encomenda */
+.order{margin-top:56px; background:var(--cacau); color:var(--barro)}
+.order .wrap{padding-block:64px; display:grid; gap:36px}
+.order h2{font-size:clamp(2.2rem,5vw,3.4rem); color:var(--barro)}
+.steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px}
+@media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr)} .hero .wrap,.scale .wrap{grid-template-columns:minmax(0,1fr); gap:32px}}
+.steps div{border-top:2px solid var(--terracota); padding-top:14px; min-width:0}
+.steps b{display:block; font-family:var(--f-title); font-weight:400; font-size:1.3rem; margin-bottom:4px}
+.steps span{color:#d9c8b4; font-size:.94rem}
+.order .contact{color:#d9c8b4}
+.order .contact code{color:var(--barro)}
+.order .copy{color:#d9c8b4; border-color:#6b4c3b}
+.fine{font-size:.8rem; color:#bba893}
+@media (prefers-reduced-motion:no-preference){.btn{transition:background .2s}}
+
+/* pedido: opções de preço viram botões; barra fixa com o total; formulário que monta a mensagem do WhatsApp */
+.card .prices .opt{appearance:none; border:1px solid var(--linha); background:#fff; border-radius:3px; padding:8px 12px 10px; text-align:left; cursor:pointer; display:grid; font:inherit; color:inherit; min-width:0}
+.card .prices .opt:hover{border-color:var(--caramelo)}
+.card .prices .opt em{font-style:normal; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--folha); font-weight:600; margin-top:2px}
+.card .prices .opt.in{border-color:var(--caramelo); background:#fbf1e4}
+.cartbar{position:fixed; left:0; right:0; bottom:0; z-index:50; background:var(--cacau); color:var(--barro); display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px max(16px, env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px)); box-shadow:0 -10px 30px -12px rgba(0,0,0,.5); transform:translateY(110%); transition:transform .25s}
+.cartbar.on{transform:none}
+.cartbar b{font-family:var(--f-title); font-weight:400; font-size:1.15rem; color:#fff}
+.cartbar .btn{padding:12px 18px; white-space:nowrap}
+.cartbar > span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.builder{background:var(--papel); color:var(--cacau); border-radius:4px; padding:clamp(20px,4vw,36px); display:grid; gap:20px; grid-column:1 / -1}
+.builder h3{font-size:1.6rem}
+.items{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.items li{display:flex; align-items:center; gap:12px; justify-content:space-between; border-bottom:1px solid var(--linha); padding-bottom:10px; flex-wrap:wrap}
+.items .nm{flex:1 1 180px}
+.items .nm small{display:block; color:var(--suave); font-size:.78rem}
+.qty{display:flex; align-items:center; gap:6px}
+.qty button{width:32px; height:32px; border:1px solid var(--linha); background:#fff; border-radius:50%; font-size:1.05rem; cursor:pointer; color:var(--cacau)}
+.items .val{font-variant-numeric:tabular-nums; min-width:86px; text-align:right; font-weight:600}
+.empty{color:var(--suave); margin:0}
+.total{display:flex; gap:12px; justify-content:space-between; align-items:baseline; font-size:1.05rem}
+.total b{font-family:var(--f-title); font-weight:400; font-size:1.8rem; color:var(--caramelo)}
+.fields{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+@media (max-width:640px){.fields{grid-template-columns:minmax(0,1fr)}}
+.fields label{display:grid; gap:6px; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--suave); font-weight:600}
+.fields .wide{grid-column:1 / -1}
+.fields input,.fields textarea{font:inherit; font-size:1rem; letter-spacing:0; text-transform:none; color:var(--cacau); border:1px solid var(--linha); border-radius:3px; padding:11px 12px; background:#fff; width:100%}
+.pix{background:#eef2e8; border-left:3px solid var(--folha); padding:14px 16px; border-radius:2px; display:grid; gap:6px}
+.pix strong{color:var(--folha)}
+.pix .key{display:flex; flex-wrap:wrap; align-items:center; gap:10px}
+.pix code{font-size:1.05rem; font-weight:600; color:var(--cacau)}
+.pix .copy{color:var(--folha); border-color:var(--folha)}
+.send[aria-disabled="true"]{opacity:.45; pointer-events:none}
+.hint{font-size:.85rem; color:var(--suave); margin:0}
+body.has-cart{padding-bottom:76px}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-bg" aria-hidden="true"></div>
+  <img class="cover-logo" src="img/logo.png" alt="Grand Café" width="640" height="580">
+  <div class="cv-seal" role="img" aria-label="Torta Brownie com Doce de Leite">
+    <div class="ph"></div>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="cvring" d="M50,50 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+    <text><textPath href="#cvring" textLength="287">Tortas autorais · Feitas à mão em Salvador · Pouco doce · Top 10 da cidade ·</textPath></text></svg>
+  </div>
+  <h1>Tortas<br>autorais</h1>
+  <p class="cover-sub">Catálogo de encomendas</p>
+  <a class="btn" href="#pedido">Encomendar</a>
+</header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="tag">Tortas autorais feitas em Salvador</span>
+    <h2 class="hero-title">Para paladares que pedem <em>menos açúcar</em> e mais sabor.</h2>
+    <p class="lede">Receitas nossas, montadas à mão na nossa produção em Salvador. Escolhemos cada ingrediente e equilibramos cada torta para que o sabor venha antes do doce.</p>
+    <a class="btn" href="#pedido">Montar meu pedido</a>
+    <div class="contact">WhatsApp <code id="fone">(71) 99611-3533</code><button class="copy" id="copy-top" type="button" data-copy="71996113533">Copiar</button></div>
+  </div>
+  <figure>
+    <img src="img/trufada.jpg" alt="Torta Trufada inteira, com ganache de chocolate meio amargo e trufas" width="900" height="568">
+  </figure>
+</div></section>
+
+<section class="pillars" aria-label="O que nos guia"><div class="wrap">
+  <div><b>Ingredientes escolhidos</b><span>Trabalhamos só com ingredientes que aprovamos na nossa cozinha, do chocolate à fruta.</span></div>
+  <div><b>Receitas autorais</b><span>Cada torta tem ficha própria, criada e ajustada pela casa. Inclusive releituras de clássicos baianos.</span></div>
+  <div><b>Doçura na medida</b><span>Usamos chocolate meio amargo e menos açúcar. Tortas para quem tem um paladar exigente.</span></div>
+</div></section>
+
+<section class="scale" aria-labelledby="h-scale"><div class="wrap">
+  <div>
+    <h2 id="h-scale">Como ler as nossas tortas</h2>
+    <p>Cada torta traz duas réguas. Assim você escolhe pelo que gosta, sem surpresa no primeiro pedaço.</p>
+  </div>
+  <div class="legend">
+    <div class="row"><div class="meter cacau"><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><span><b>Cacau:</b> quanto o chocolate aparece no sabor.</span></div>
+    <div class="row"><div class="meter"><span class="b"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div><span><b>Doçura:</b> de 1 (bem pouco doce) a 5 (doce clássico).</span></div>
+  </div>
+</div></section>
+
+<section class="family" aria-labelledby="h-choc"><div class="wrap">
+  <header><h2 id="h-choc">Chocolate</h2><p>As autorais da casa, com chocolate meio amargo e doçura contida.</p></header>
+  <div class="grid">
+    <article class="card">
+      <img class="ph" src="img/trufada.jpg" alt="Torta Trufada" loading="lazy">
+      <div class="in">
+        <span class="tag">Ganache meio amargo</span>
+        <h3>Trufada</h3>
+        <p class="desc">Massa de chocolate recheada com ganache meio amargo, creme trufado e trufas passadas no cacau.</p>
+        <div class="meters">
+          <div class="meter cacau"><span class="lbl">Cacau</span><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+          <div class="meter"><span class="lbl">Doçura</span><span class="b"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+        </div>
+        <div class="prices"><div><small>12 fatias</small><strong>R$ 198</strong></div><div><small>8 fatias</small><strong>R$ 112</strong></div></div>
+      </div>
+    </article>
+    <article class="card">
+      <img class="ph" src="img/brownie.jpg" alt="Torta Brownie com Doce de Leite" loading="lazy" style="object-position:center 40%">
+      <div class="in">
+        <span class="badge">Assinatura da casa</span>
+        <h3>Brownie com Doce de Leite</h3>
+        <p class="desc">Camadas de massa de chocolate e creme de doce de leite, com calda de chocolate e pedaços de brownie.</p>
+        <div class="meters">
+          <div class="meter cacau"><span class="lbl">Cacau</span><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+          <div class="meter"><span class="lbl">Doçura</span><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        </div>
+        <div class="prices"><div><small>12 fatias</small><strong>R$ 198</strong></div><div><small>8 fatias</small><strong>R$ 112</strong></div></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="phw"><img class="ph" src="img/alema.jpg" alt="Torta Alemã com biscoitos em volta (foto ilustrativa)" loading="lazy"><span class="ilus">Foto ilustrativa</span></div>
+      <div class="in">
+        <span class="tag">Biscoito e meio amargo</span>
+        <h3>Alemã</h3>
+        <p class="desc">Camadas de biscoito com creme de chocolate branco, sob cobertura lisa de chocolate meio amargo.</p>
+        <div class="meters">
+          <div class="meter cacau"><span class="lbl">Cacau</span><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+          <div class="meter"><span class="lbl">Doçura</span><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        </div>
+        <div class="prices"><div><small>Inteira</small><strong class="ask">Sob consulta</strong></div></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="phw"><img class="ph" src="img/bulgara.jpg" alt="Torta Búlgara (foto ilustrativa)" loading="lazy"><span class="ilus">Foto ilustrativa</span></div>
+      <div class="in">
+        <span class="tag">Cacau e manteiga</span>
+        <h3>Búlgara</h3>
+        <p class="desc">Densa e úmida, com sabor profundo de cacau. Para quem quer o chocolate em primeiro plano.</p>
+        <div class="meters">
+          <div class="meter cacau"><span class="lbl">Cacau</span><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+          <div class="meter"><span class="lbl">Doçura</span><span class="b"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+        </div>
+        <div class="prices"><div><small>Inteira</small><strong>R$ 80</strong></div></div>
+      </div>
+    </article>
+    <article class="card">
+      <img class="ph" src="img/brigadeiro.jpg" alt="Torta de Brigadeiro" loading="lazy">
+      <div class="in">
+        <span class="tag">Brigadeiro de colher</span>
+        <h3>Brigadeiro</h3>
+        <p class="desc">Massa de chocolate, recheio cremoso de brigadeiro e flocos de chocolate.</p>
+        <div class="meters">
+          <div class="meter cacau"><span class="lbl">Cacau</span><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+          <div class="meter"><span class="lbl">Doçura</span><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        </div>
+        <div class="prices"><div><small>12 fatias</small><strong>R$ 180</strong></div><div><small>8 fatias</small><strong>R$ 98</strong></div></div>
+      </div>
+    </article>
+    <article class="card">
+      <img class="ph" src="img/brigadeiro-kids.jpg" alt="Torta Brigadeiro Kids" loading="lazy">
+      <div class="in">
+        <span class="tag">Para festa de criança</span>
+        <h3>Brigadeiro Kids</h3>
+        <p class="desc">Massa de chocolate e brigadeiro, coberta de granulado e brigadeiros com confeitos coloridos.</p>
+        <div class="meters">
+          <div class="meter cacau"><span class="lbl">Cacau</span><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+          <div class="meter"><span class="lbl">Doçura</span><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        </div>
+        <div class="prices"><div><small>12 fatias</small><strong>R$ 180</strong></div><div><small>8 fatias</small><strong>R$ 98</strong></div></div>
+      </div>
+    </article>
+    <article class="card">
+      <img class="ph" src="img/casadinho.jpg" alt="Torta Casadinho" loading="lazy">
+      <div class="in">
+        <span class="tag">Branco e preto</span>
+        <h3>Casadinho</h3>
+        <p class="desc">Massas branca e de chocolate, com brigadeiro branco e brigadeiro preto.</p>
+        <div class="meters">
+          <div class="meter cacau"><span class="lbl">Cacau</span><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+          <div class="meter"><span class="lbl">Doçura</span><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        </div>
+        <div class="prices"><div><small>12 fatias</small><strong>R$ 180</strong></div><div><small>8 fatias</small><strong>R$ 98</strong></div></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="family" aria-labelledby="h-fru"><div class="wrap">
+  <header><h2 id="h-fru">Frutas e clássicos baianos</h2><p>Coco, quindim e fruta: sabores da Bahia em versão mais leve e menos doce.</p></header>
+  <div class="grid">
+    <article class="card">
+      <img class="ph" src="img/quindim.jpg" alt="Torta Quindim" loading="lazy">
+      <div class="in">
+        <span class="badge">Top 10 de Salvador</span>
+        <h3>Quindim</h3>
+        <p class="desc">Recheio de coco e duas camadas de quindim. A torta que nos colocou entre as melhores da cidade.</p>
+        <div class="meters">
+          <div class="meter cacau"><span class="lbl">Cacau</span><span class="b"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="meter"><span class="lbl">Doçura</span><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        </div>
+        <div class="prices"><div><small>12 fatias</small><strong>R$ 198</strong></div><div><small>8 fatias</small><strong>R$ 112</strong></div></div>
+      </div>
+    </article>
+    <article class="card">
+      <img class="ph" src="img/cheesecake.jpg" alt="Cheesecake de Morango" loading="lazy">
+      <div class="in">
+        <span class="tag">Assado em banho-maria</span>
+        <h3>Cheesecake de Morango</h3>
+        <p class="desc">Creme de cream cheese assado lentamente sobre base de biscoito, com calda de morango.</p>
+        <div class="meters">
+          <div class="meter cacau"><span class="lbl">Cacau</span><span class="b"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="meter"><span class="lbl">Doçura</span><span class="b"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+        </div>
+        <div class="prices"><div><small>Inteira</small><strong class="ask">Sob consulta</strong></div></div>
+      </div>
+    </article>
+    <article class="card">
+      <img class="ph" src="img/havaiana.jpg" alt="Torta Havaiana" loading="lazy">
+      <div class="in">
+        <span class="tag">Coco e abacaxi</span>
+        <h3>Havaiana</h3>
+        <p class="desc">Coco e abacaxi com chantilly, finalizada com coco em fita tostado.</p>
+        <div class="meters">
+          <div class="meter cacau"><span class="lbl">Cacau</span><span class="b"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="meter"><span class="lbl">Doçura</span><span class="b"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        </div>
+        <div class="prices"><div><small>12 fatias</small><strong>R$ 198</strong></div><div><small>8 fatias</small><strong>R$ 112</strong></div></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="family" aria-labelledby="h-sal"><div class="wrap">
+  <header><h2 id="h-sal">Salgadas</h2><p>Camarão e fumeiro com banana-da-terra, sabores da nossa mesa baiana. Na loja, também servimos a fatia sozinha ou com a salada de folhas da casa: uma opção de almoço.</p></header>
+  <div class="grid">
+    <article class="card">
+      <img class="ph" src="img/camarao.jpg" alt="Torta de Camarão" loading="lazy">
+      <div class="in">
+        <span class="tag">Massa amanteigada</span>
+        <h3>Camarão</h3>
+        <p class="desc">Creme de camarão com camarão refogado na panela, em quantidade generosa, e requeijão de alta qualidade no recheio e por cima.</p>
+        <div class="prices"><div><small>Inteira</small><strong>R$ 170</strong></div></div>
+      </div>
+    </article>
+    <article class="card">
+      <img class="ph" src="img/sertaneja.jpg" alt="Torta Sertaneja com banana-da-terra" loading="lazy">
+      <div class="in">
+        <span class="tag">Fumeiro e banana-da-terra</span>
+        <h3>Sertaneja</h3>
+        <p class="desc">Fumeiro com banana-da-terra e requeijão de alta qualidade no recheio e por cima.</p>
+        <div class="prices"><div><small>Inteira</small><strong>R$ 150</strong></div></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="order" aria-labelledby="h-ord"><div class="wrap">
+  <div><span class="tag" style="color:#c9d6b8">Encomendas</span><h2 id="h-ord">Reserve a sua torta</h2></div>
+  <div class="steps">
+    <div><b>48 horas</b><span>de antecedência. Em datas festivas, os lotes são limitados.</span></div>
+    <div><b>Escolha aqui</b><span>Toque no tamanho de cada torta e finalize abaixo. O pedido chega pronto no nosso WhatsApp.</span></div>
+    <div><b>Pix antecipado</b><span>O pagamento é feito antes, por Pix. A encomenda é confirmada com o comprovante.</span></div>
+    <div><b>Retirada</b><span>No Grand Café, Shopping Bela Vista, Salvador.</span></div>
+  </div>
+  <form class="builder" id="pedido" onsubmit="return false" aria-labelledby="h-ped">
+    <h3 id="h-ped">Seu pedido</h3>
+    <ul class="items" id="items"></ul>
+    <p class="empty" id="empty">Nenhuma torta escolhida ainda. Toque no tamanho de uma torta no catálogo acima para adicionar.</p>
+    <div class="total"><span>Total</span><b id="total">R$ 0</b></div>
+    <p class="hint" id="askhint" hidden>Inclui torta sob consulta: o valor dela é confirmado por mensagem antes do Pix.</p>
+    <div class="fields">
+      <label>Seu nome<input id="f-nome" autocomplete="name" required></label>
+      <label>Data da retirada<input id="f-data" type="date" required></label>
+      <label class="wide">Observações (opcional)<textarea id="f-obs" rows="2" placeholder="Ex.: horário da retirada, texto na torta"></textarea></label>
+    </div>
+    <div class="pix">
+      <strong>Pagamento antecipado por Pix</strong>
+      <span>Depois de enviar o pedido, faça o Pix do valor total e mande o comprovante na mesma conversa. A encomenda é confirmada após o pagamento.</span>
+      <div class="key"><span>Chave Pix (CNPJ):</span><code>20.682.636/0001-78</code><button class="copy" type="button" data-copy="20682636000178">Copiar</button></div>
+      <span class="hint">Grand Café Comércio de Alimentos Ltda</span>
+    </div>
+    <a class="btn send" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido pelo WhatsApp</a>
+    <p class="hint" id="sendhint">Escolha ao menos uma torta e preencha nome e data para enviar.</p>
+  </form>
+  <div>
+    <div class="contact"><code>(71) 99611-3533</code><button class="copy" id="copy-bottom" type="button" data-copy="71996113533">Copiar</button><span>· @grupograndcafe</span></div>
+  </div>
+  <p class="fine">Valores de dezembro de 2026. Cada torta é feita à mão, e a decoração pode variar um pouco.</p>
+  <p class="fine">Fotos ilustrativas: Torta Alemã por Silvia Leite (Wikimedia Commons, CC BY-SA 4.0); Búlgara por Lindsay Cotter (Unsplash).</p>
+</div></section>
+
+<div class="cartbar" id="cartbar" aria-live="polite"><span><span id="cb-n">0 tortas</span> · <b id="cb-t">R$ 0</b></span><a class="btn" href="#pedido">Finalizar pedido</a></div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t=b.textContent;
+    function ok(){b.textContent='Copiado'; setTimeout(function(){b.textContent=t},1800)}
+    function sel(){var c=b.previousElementSibling; if(!c) return; var r=document.createRange(); r.selectNodeContents(c); var s=getSelection(); s.removeAllRanges(); s.addRange(r)}
+    try{navigator.clipboard.writeText(b.dataset.copy).then(ok, sel)}catch(e){sel()}
+  });
+});
+
+(function(){
+  var WA='5571996113533', cart=[];
+  function brl(n){return 'R$ '+n.toLocaleString('pt-BR')}
+  document.querySelectorAll('.card').forEach(function(card){
+    var name=card.querySelector('h3').textContent.trim();
+    card.querySelectorAll('.prices > div').forEach(function(d){
+      var size=d.querySelector('small').textContent.trim(), st=d.querySelector('strong');
+      var m=st.textContent.replace(/\./g,'').match(/(\d+)/), price=m?+m[1]:null;
+      var b=document.createElement('button'); b.type='button'; b.className='opt';
+      b.innerHTML=d.innerHTML+'<em>+ Adicionar</em>';
+      b.setAttribute('aria-label','Adicionar '+name+', '+size+' ao pedido');
+      b.addEventListener('click',function(){add(name,size,price); b.classList.add('in'); b.querySelector('em').textContent='✓ No pedido'});
+      d.replaceWith(b);
+    });
+  });
+  function add(n,s,p){var it=cart.find(function(i){return i.n===n&&i.s===s}); if(it) it.q++; else cart.push({n:n,s:s,p:p,q:1}); render()}
+  var items=document.getElementById('items'), empty=document.getElementById('empty');
+  function render(){
+    items.innerHTML=''; var tot=0, cnt=0, ask=false;
+    cart.forEach(function(it,k){
+      cnt+=it.q; if(it.p==null) ask=true; else tot+=it.p*it.q;
+      var li=document.createElement('li');
+      li.innerHTML='<span class="nm">'+it.n+'<small>'+it.s+(it.p!=null?' · '+brl(it.p):' · sob consulta')+'</small></span><span class="qty"><button type="button" aria-label="Menos">−</button><span>'+it.q+'</span><button type="button" aria-label="Mais">+</button></span><span class="val">'+(it.p!=null?brl(it.p*it.q):'a confirmar')+'</span>';
+      var bs=li.querySelectorAll('button');
+      bs[0].onclick=function(){it.q--; if(!it.q){cart.splice(k,1); unmark(it)} render()};
+      bs[1].onclick=function(){it.q++; render()};
+      items.appendChild(li);
+    });
+    empty.hidden=cart.length>0;
+    var t=brl(tot)+(ask&&tot?' + a confirmar':'')+(ask&&!tot?'a confirmar':'');
+    if(ask&&!tot) t='A confirmar';
+    document.getElementById('total').textContent=tot?brl(tot):(ask?'A confirmar':'R$ 0'); document.getElementById('cb-t').textContent=(tot?brl(tot):'')+(ask?(tot?' +':'A confirmar'):'');
+    document.getElementById('cb-n').textContent=cnt+(cnt===1?' torta':' tortas');
+    document.getElementById('askhint').hidden=!ask;
+    document.getElementById('cartbar').classList.toggle('on',cnt>0); document.body.classList.toggle('has-cart',cnt>0);
+    update(tot,ask);
+  }
+  function unmark(it){document.querySelectorAll('.card').forEach(function(c){if(c.querySelector('h3').textContent.trim()!==it.n)return; c.querySelectorAll('.opt').forEach(function(b){if(b.querySelector('small').textContent.trim()===it.s){b.classList.remove('in'); b.querySelector('em').textContent='+ Adicionar'}})})}
+  var nome=document.getElementById('f-nome'), data=document.getElementById('f-data'), obs=document.getElementById('f-obs'), send=document.getElementById('send');
+  var min=new Date(); min.setDate(min.getDate()+2); data.min=min.toISOString().slice(0,10);
+  var last={tot:0,ask:false};
+  function update(tot,ask){
+    if(tot!==undefined){last={tot:tot,ask:ask}}
+    var ok=cart.length&&nome.value.trim()&&data.value;
+    send.setAttribute('aria-disabled',ok?'false':'true'); document.getElementById('sendhint').hidden=!!ok;
+    if(!ok){send.href='#';return}
+    var d=data.value.split('-').reverse().join('/');
+    var L=['Olá! Quero fazer uma encomenda pelo catálogo:',''];
+    cart.forEach(function(it){L.push('• '+it.q+'x '+it.n+' ('+it.s+')'+(it.p!=null?' – '+brl(it.p*it.q):' – sob consulta'))});
+    L.push('','Total: '+(last.tot?brl(last.tot):'')+(last.ask?(last.tot?' + itens a confirmar':'a confirmar'):''));
+    L.push('Nome: '+nome.value.trim(),'Retirada: '+d);
+    if(obs.value.trim()) L.push('Obs.: '+obs.value.trim());
+    L.push('','Pagamento: Pix antecipado (chave CNPJ 20.682.636/0001-78). Envio o comprovante aqui.');
+    send.href='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'));
+  }
+  [nome,data,obs].forEach(function(e){e.addEventListener('input',function(){update()})});
+  render();
+})();
+</script>
+
+</body>
+</html>
