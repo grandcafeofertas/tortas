@@ -134,6 +134,9 @@ footer{padding-block:26px 12px}
 .cartbar .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:10px}
 .cartbar b{font-family:var(--f-title); font-weight:400; font-size:1.2rem; margin-left:6px}
 .cartbar .btn{padding:11px 16px}
+.hint{display:none; margin:0 0 18px; padding:14px 16px; border-radius:12px; background:#25d366; color:#fff; font-weight:600; line-height:1.4; box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.hint.on{display:block; animation:hintIn .45s ease}
+@keyframes hintIn{from{opacity:0; transform:translateY(-8px)}to{opacity:1; transform:none}}
 </style>
 </head>
 <body>
@@ -164,6 +167,7 @@ footer{padding-block:26px 12px}
 
 <section class="order" id="pedido">
   <div class="wrap">
+    <div class="hint" id="hint" role="status">Quase lá! 😊 Agora é só preencher seus dados abaixo e tocar em <b>Enviar pedido no WhatsApp</b>. Seu pedido chega direto para a gente.</div>
     <h2>Seu pedido</h2>
     <div class="order-grid">
       <div class="summary">
@@ -197,7 +201,7 @@ footer{padding-block:26px 12px}
 <div class="cartbar" id="cartbar">
   <div class="wrap">
     <span><span id="cbn">0 tortas</span><b id="cbt">R$ 0</b></span>
-    <a class="btn" href="#pedido">Finalizar pedido</a>
+    <a class="btn" href="#pedido" id="finbtn">Finalizar pedido</a>
   </div>
 </div>
 
@@ -271,6 +275,7 @@ function render(){
 }
 render();
 document.getElementById('copypix').addEventListener('click',e=>{(navigator.clipboard?navigator.clipboard.writeText('20682636000178'):Promise.reject()).then(()=>e.target.textContent='Chave copiada ✓').catch(()=>{});});
+document.getElementById('finbtn').addEventListener('click',()=>{const h=document.getElementById('hint');h.classList.remove('on');void h.offsetWidth;h.classList.add('on');});
 </script>
 </body>
 </html>
