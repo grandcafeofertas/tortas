@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grand Café · Revenda</title>
-<meta name="description" content="Catálogo de revenda Grand Café: tortas, salgados, doces, bolos e pratos para cafés e delis. Monte o pedido e envie pelo WhatsApp.">
+<meta name="description" content="Catálogo de revenda Grand Café: tortas, salgados, doces e bolos para cafés e delis. Monte o pedido e envie pelo WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Grand Café · Catálogo de revenda">
-<meta property="og:description" content="Tortas, salgados, doces, bolos e pratos para o seu café. Monte o pedido e envie pelo WhatsApp.">
+<meta property="og:description" content="Tortas, salgados, doces e bolos para o seu café. Monte o pedido e envie pelo WhatsApp.">
 <meta property="og:image" content="https://grandcafeofertas.github.io/tortas/revenda/og-revenda.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -73,6 +73,7 @@ section.cat{padding-top:28px}
 .thumb i{position:absolute; left:0; right:0; bottom:0; font-style:normal; font-size:.52rem; letter-spacing:.06em; text-transform:uppercase; text-align:center; color:#fff; background:rgba(58,36,24,.72); padding:1px 0; border-radius:0 0 3px 3px}
 .item h3{font-size:1.08rem; line-height:1.2}
 .item .desc{font-size:.8rem; color:var(--suave); margin-top:1px}
+.item .desc.sc{color:var(--terracota); font-weight:600; letter-spacing:.04em}
 .opts{margin-top:6px; display:grid; gap:4px}
 .opt{display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:10px; font-size:.88rem; padding-top:4px; border-top:1px dashed var(--linha)}
 .opt:first-child{border-top:0; padding-top:0}
@@ -129,7 +130,7 @@ footer{padding-block:22px 10px; font-size:.76rem; color:var(--suave)}
   </div>
   <h1>Catálogo de revenda</h1>
   <p class="cover-sub">Para cafés, delis e empórios</p>
-  <p class="cover-note">Produção própria em Salvador: tortas autorais, salgados, doces, bolos e pratos prontos para o seu balcão.</p>
+  <p class="cover-note">Produção própria em Salvador: tortas autorais, salgados, doces e bolos para o seu balcão.</p>
 </header>
 
 <div class="wrap">
@@ -172,7 +173,7 @@ footer{padding-block:22px 10px; font-size:.76rem; color:var(--suave)}
 </section>
 
 <footer class="wrap">
-  <p>Grand Café Comércio de Alimentos Ltda · WhatsApp (71) 99611-3533. Itens marcados “ilustrativa” usam foto de referência até termos a nossa. Torta Alemã por Silvia Leite (Wikimedia Commons, CC BY-SA 4.0); Búlgara por Lindsay Cotter (Unsplash).</p>
+  <p>Grand Café Comércio de Alimentos Ltda · WhatsApp (71) 99611-3533. Itens marcados “ilustrativa” usam foto de referência até termos a nossa. Torta Alemã por Silvia Leite (Wikimedia Commons, CC BY-SA 4.0); Búlgara por Lindsay Cotter (Unsplash); brownie por Ɱ (CC BY-SA 3.0), pudim por Monica Kaneko (CC BY-SA 2.0), petit gâteau por Juliana Annunciato (CC0) e banana real (referência) por AlphaLemur (CC0), todos via Wikimedia Commons.</p>
 </footer>
 
 <div class="cartbar" id="cartbar">
@@ -198,7 +199,7 @@ const CATS = [
   ['alema','Torta Alemã','Biscoito, creme de chocolate branco e cobertura meio amarga','alema.jpg',1,[['Inteira',130]]],
   ['cheesecake','Cheesecake de morango','Base de biscoito e calda de morango','cheesecake.jpg',0,[['Inteira',90],['Individual',13]]],
   ['bulgara','Torta Búlgara','','bulgara.jpg',1,[['Inteira',75]]],
-  ['tapioca','Torta de Tapioca','','',0,[['6 fatias',75]]],
+  ['tapioca','Torta de Tapioca','','',0,[['12 fatias',130],['6 fatias',75]]],
  ]},
  {id:'salgadas', nome:'Tortas salgadas', nota:'Inteiras ou individual', itens:[
   ['t-camarao','Torta de Camarão','Creme de camarão, camarão refogado e requeijão','camarao.jpg',0,[['8 fatias',150],['6 fatias',120]]],
@@ -212,29 +213,19 @@ const CATS = [
   ['empada','Empada','','empada.jpg',1,[['Frango',4.8],['Camarão',4.8],['Bacalhau',4.8]]],
   ['quibe','Quibe de carne','','kibe.jpg',1,[['Unidade',5.8]]],
   ['saltenha','Saltenha de carne','','saltenha.jpg',1,[['Unidade',5.8]]],
-  ['enroladinho','Enroladinho','','enroladinho.jpg',1,[['Misto',5.8],['Salsicha',5.8]]],
-  ['pao-delicia','Pão delícia','','pao-delicia.jpg',1,[['Grande',5.8],['Pequeno',4]]],
-  ['banana-real','Banana real','','',0,[['Unidade',5.8]]],
+  ['enroladinho','Enroladinho','Sob consulta','enroladinho.jpg',1,[['Misto',5.8],['Salsicha',5.8]]],
+  ['pao-delicia','Pão delícia','Sob consulta','pao-delicia.jpg',1,[['Grande',5.8],['Pequeno',4]]],
+  ['banana-real','Banana real','Sob consulta','banana-real.jpg',1,[['Unidade',5.8]]],
  ]},
  {id:'doces', nome:'Doces individuais', nota:'Preço por unidade', itens:[
   ['quindim-un','Quindim','','quindim-un.jpg',0,[['Unidade',7]]],
-  ['brownie-un','Brownie','','brownie-fatia.jpg',0,[['Unidade',6.5]]],
-  ['pudim','Pudim','','',0,[['Unidade',7]]],
-  ['petit','Petit gâteau','','',0,[['Unidade',11]]],
-  ['docinhos','Docinhos','','',0,[['Brigadeiro',4.5],['Beijinho',4.5],['Casadinho',4.5],['Bombom de nozes',4.9]]],
+  ['brownie-un','Brownie','','brownie-un.jpg',1,[['Unidade',6.5]]],
+  ['pudim','Pudim individual','','pudim.jpg',1,[['Unidade',7]]],
+  ['petit','Petit gâteau','','petit.jpg',1,[['Unidade',11]]],
+  ['docinhos','Docinhos','','',0,[['Brigadeiro (granulado 100% chocolate Melken)',4.5],['Beijinho',4.5],['Casadinho',4.5],['Bombom de nozes',4.9]]],
  ]},
  {id:'bolos', nome:'Bolos caseiros', nota:'Bolo inteiro', itens:[
-  ['bolo','Bolo caseiro','R$ 65 cada sabor','bolo.jpg',1,[['Ameixa',65],['Cenoura com cobertura',65],['Chocolate com cobertura',65],['Formigueiro',65],['Laranja',65],['Mesclado',65],['Tradicional',65]]],
- ]},
- {id:'pratos', nome:'Pratos e porções', nota:'Congelados, prontos para aquecer', itens:[
-  ['lasanha','Lasanha à bolonhesa','','',0,[['Unidade',23]]],
-  ['strogonoff','Strogonoff (prato 280 g)','','',0,[['Filé',26.45],['Frango',17.25]]],
-  ['parmegiana','Parmegiana (100 g)','','',0,[['Filé',28.75],['Frango',18.4]]],
-  ['molhos','Molhos','Fotos do nosso salão','bolonhesa.jpg',0,[['Bolonhesa',18.4],['Quatro queijos',23],['Camarão',9.2]]],
-  ['sopa','Sopas','','sopa.jpg',1,[['Abóbora',9.78],['Caldo verde',9.78],['Carne',9.78],['Frango',9.78],['Feijão',9.78]]],
-  ['escondidinho','Escondidinho (porções para montar)','','escondidinho.jpg',1,[['Camarão 80 g',13.8],['Carne seca 25 g',8.05],['Carne de fumeiro 25 g',2.88],['Frango 30 g',2.88],['Purê de aipim 250 g',5.75],['Purê de banana-da-terra',7.48]]],
-  ['crepe','Recheios de crepe','','',0,[['Frango 100 g',8.05],['Strogonoff 200 g',17.83]]],
-  ['pao-misto','Pão misto (porção)','','',0,[['Porção',4.6]]],
+  ['bolo','Bolo caseiro','Bolo inteiro, R$ 65 cada sabor','bolo.jpg',0,[['Ameixa',65],['Cenoura com cobertura',65],['Chocolate com cobertura',65],['Formigueiro',65],['Laranja',65],['Mesclado',65],['Tradicional',65]]],
  ]},
 ];
 
@@ -251,7 +242,7 @@ CATS.forEach(c=>{
   c.itens.forEach(([id,nome,desc,foto,ilus,opts])=>{
     const el = document.createElement('article'); el.className='item'+(foto?'':' noimg');
     el.innerHTML = (foto?`<div class="thumb"><img src="img/${foto}" alt="${nome}" loading="lazy">${ilus?'<i>ilustrativa</i>':''}</div>`:'')+
-      `<div><h3>${nome}</h3>${desc?`<p class="desc">${desc}</p>`:''}<div class="opts"></div></div>`;
+      `<div><h3>${nome}</h3>${desc?`<p class="desc${desc==="Sob consulta"?" sc":""}">${desc}</p>`:''}<div class="opts"></div></div>`;
     const box = el.querySelector('.opts');
     opts.forEach(([lbl,pr],i)=>{
       const k = id+'-'+i;
