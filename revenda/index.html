@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grand Café · Revenda</title>
+<meta name="description" content="Catálogo de revenda Grand Café: tortas, salgados, doces, bolos e pratos para cafés e delis. Monte o pedido e envie pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grand Café · Catálogo de revenda">
+<meta property="og:description" content="Tortas, salgados, doces, bolos e pratos para o seu café. Monte o pedido e envie pelo WhatsApp.">
+<meta property="og:image" content="https://grandcafeofertas.github.io/tortas/revenda/og-revenda.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://grandcafeofertas.github.io/tortas/revenda/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --cacau:#3a2418; --terracota:#b4532a; --folha:#4f6b3a; --barro:#efe4d6;
+  --cafe:#4a2118; --caramelo:#ba7229;
+  --leite:#fbf7f1; --papel:#f7f0e6; --linha:#dccbb5; --suave:#6f5546;
+  --f-title:"Young Serif", Georgia, serif;
+  --f-text:"Work Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--barro); scroll-behavior:smooth; scroll-padding-top:64px}
+body{margin:0; background:var(--barro); color:var(--cacau); font-family:var(--f-text); font-size:16px; line-height:1.5; padding-bottom:84px}
+.wrap{max-width:980px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-title); font-weight:400; margin:0}
+p{margin:0}
+:focus-visible{outline:2px solid var(--terracota); outline-offset:2px}
+.tag{font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; font-weight:600; color:var(--folha)}
+
+/* capa compacta */
+.cover{position:relative; overflow:hidden; isolation:isolate; background:var(--cacau); color:var(--leite); text-align:center; padding:40px 16px 44px}
+.cover-bg{position:absolute; inset:-40px; z-index:-2; background:url('img/coxinha.jpg') center/cover; filter:blur(20px) saturate(.8)}
+.cover::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(58,36,24,.78), rgba(58,36,24,.9))}
+.cover-logo{width:104px; height:auto; display:block; margin:0 auto 18px}
+.strip{display:flex; justify-content:center; gap:10px; margin:0 auto 22px}
+.strip img{width:clamp(64px,13vw,104px); aspect-ratio:1; object-fit:cover; border-radius:50%; box-shadow:0 0 0 3px var(--leite), 0 8px 18px rgba(0,0,0,.35)}
+.cover h1{font-size:clamp(2.3rem,6vw,3.8rem); line-height:1; color:var(--leite)}
+.cover-sub{margin-top:12px; font-size:.78rem; letter-spacing:.2em; text-transform:uppercase; color:var(--barro)}
+.cover-note{margin:16px auto 0; max-width:46ch; color:var(--barro); opacity:.9; font-size:.95rem}
+
+/* como funciona */
+.how{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding-block:24px 8px}
+.how div{background:var(--leite); border:1px solid var(--linha); border-radius:4px; padding:14px 16px}
+.how b{display:block; font-family:var(--f-title); font-weight:400; font-size:1.05rem; margin-bottom:2px}
+.how span{font-size:.88rem; color:var(--suave)}
+@media (max-width:640px){.how{grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding-block:16px 4px}.how div{padding:10px 8px}.how b{font-size:.92rem}.how span{font-size:.74rem; line-height:1.35; display:block}}
+
+/* navegação por categoria */
+.cats{position:sticky; top:0; z-index:5; background:var(--barro); border-bottom:1px solid var(--linha)}
+.cats .wrap{display:flex; gap:6px; overflow-x:auto; padding-block:10px; scrollbar-width:none}
+.cats .wrap::-webkit-scrollbar{display:none}
+.cats a{flex:none; text-decoration:none; font-size:.78rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--cacau); padding:7px 12px; border:1px solid var(--linha); border-radius:99px; background:var(--leite)}
+.cats a:hover{border-color:var(--cacau)}
+
+/* seções */
+section.cat{padding-top:28px}
+.cat-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px}
+.cat-head h2{font-size:clamp(1.6rem,3.6vw,2.1rem)}
+.cat-head p{font-size:.86rem; color:var(--suave); text-align:right}
+.list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+@media (max-width:760px){.list{grid-template-columns:1fr}}
+
+.item{background:var(--leite); border:1px solid var(--linha); border-radius:4px; display:grid; grid-template-columns:76px minmax(0,1fr); gap:12px; padding:10px}
+.item.noimg{grid-template-columns:minmax(0,1fr); padding-left:14px}
+.thumb{position:relative; width:76px; height:76px}
+.thumb img{width:100%; height:100%; object-fit:cover; border-radius:3px; display:block}
+.thumb i{position:absolute; left:0; right:0; bottom:0; font-style:normal; font-size:.52rem; letter-spacing:.06em; text-transform:uppercase; text-align:center; color:#fff; background:rgba(58,36,24,.72); padding:1px 0; border-radius:0 0 3px 3px}
+.item h3{font-size:1.08rem; line-height:1.2}
+.item .desc{font-size:.8rem; color:var(--suave); margin-top:1px}
+.opts{margin-top:6px; display:grid; gap:4px}
+.opt{display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:10px; font-size:.88rem; padding-top:4px; border-top:1px dashed var(--linha)}
+.opt:first-child{border-top:0; padding-top:0}
+.opt .lbl{color:var(--cacau); min-width:0}
+.opt .pr{font-weight:600; color:var(--caramelo); white-space:nowrap; font-variant-numeric:tabular-nums}
+.step{display:inline-flex; align-items:center; border:1px solid var(--linha); border-radius:99px; background:#fff}
+.step button{width:30px; height:30px; border:0; background:none; font:inherit; font-size:1.05rem; color:var(--cacau); cursor:pointer; border-radius:99px}
+.step button:hover{background:var(--barro)}
+.step output{min-width:22px; text-align:center; font-weight:600; font-size:.86rem; font-variant-numeric:tabular-nums}
+.step.on{border-color:var(--caramelo); background:#fdf3e6}
+
+/* pedido */
+.order{margin-top:40px; background:var(--cacau); color:var(--leite); padding-block:36px 40px}
+.order h2{font-size:clamp(1.8rem,4vw,2.4rem); color:var(--leite)}
+.order .tag{color:#c9d6b8}
+.order-grid{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:28px; margin-top:18px}
+@media (max-width:760px){.order-grid{grid-template-columns:1fr}}
+.summary{background:rgba(251,247,241,.06); border:1px solid rgba(251,247,241,.18); border-radius:4px; padding:14px 16px}
+.summary ul{list-style:none; margin:0; padding:0; display:grid; gap:6px; font-size:.92rem}
+.summary li{display:flex; justify-content:space-between; gap:12px}
+.summary li span:last-child{white-space:nowrap; font-variant-numeric:tabular-nums}
+.summary .empty{color:var(--barro); opacity:.8; font-size:.92rem}
+.summary .tot{margin-top:12px; padding-top:10px; border-top:1px solid rgba(251,247,241,.25); display:flex; justify-content:space-between; font-family:var(--f-title); font-size:1.3rem}
+.fields{display:grid; gap:12px}
+.fields label{display:grid; gap:4px; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--barro)}
+.fields input,.fields textarea{font:inherit; font-size:1rem; letter-spacing:0; text-transform:none; color:var(--cacau); background:var(--leite); border:0; border-radius:3px; padding:10px 12px; width:100%}
+.fields textarea{min-height:70px; resize:vertical}
+.btn{display:inline-flex; justify-content:center; align-items:center; gap:10px; background:var(--caramelo); color:#fff; text-decoration:none; padding:14px 22px; border-radius:2px; font-weight:600; font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; border:0; cursor:pointer}
+.btn:hover{background:#a3621f}
+.btn[aria-disabled="true"]{opacity:.5; pointer-events:none}
+.terms{margin-top:22px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; font-size:.86rem; color:var(--barro)}
+.terms b{display:block; color:var(--leite); font-weight:600; margin-bottom:2px}
+.terms code{font-family:var(--f-text); font-weight:600; color:var(--leite); user-select:all}
+@media (max-width:760px){.terms{grid-template-columns:1fr}}
+.copy{background:none; border:0; border-bottom:1px solid rgba(251,247,241,.4); font:inherit; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--barro); cursor:pointer; padding:1px 0; margin-left:6px}
+footer{padding-block:22px 10px; font-size:.76rem; color:var(--suave)}
+
+/* barra do carrinho */
+.cartbar{position:fixed; left:0; right:0; bottom:0; z-index:10; background:var(--cacau); color:var(--leite); transform:translateY(110%); transition:transform .25s ease; padding-bottom:env(safe-area-inset-bottom,0px)}
+.cartbar.show{transform:none}
+.cartbar .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:10px}
+.cartbar .info{font-size:.9rem}
+.cartbar .info b{font-family:var(--f-title); font-weight:400; font-size:1.2rem; margin-left:6px}
+.cartbar .btn{padding:11px 16px}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-bg" aria-hidden="true"></div>
+  <img class="cover-logo" src="img/logo.png" alt="Grand Café">
+  <div class="strip" aria-hidden="true">
+    <img src="img/trufada.jpg" alt=""><img src="img/coxinha.jpg" alt=""><img src="img/quindim-un.jpg" alt=""><img src="img/empada.jpg" alt="">
+  </div>
+  <h1>Catálogo de revenda</h1>
+  <p class="cover-sub">Para cafés, delis e empórios</p>
+  <p class="cover-note">Produção própria em Salvador: tortas autorais, salgados, doces, bolos e pratos prontos para o seu balcão.</p>
+</header>
+
+<div class="wrap">
+  <div class="how">
+    <div><b>1. Escolha</b><span>Use o + em cada item. O total aparece embaixo.</span></div>
+    <div><b>2. Envie</b><span>Preencha o estabelecimento e mande o pedido pelo WhatsApp.</span></div>
+    <div><b>3. Confirmamos</b><span>Retornamos com a data de entrega e o pagamento.</span></div>
+  </div>
+</div>
+
+<nav class="cats" aria-label="Categorias"><div class="wrap" id="catnav"></div></nav>
+
+<main class="wrap" id="catalog"></main>
+
+<section class="order" id="pedido">
+  <div class="wrap">
+    <p class="tag">Seu pedido</p>
+    <h2>Enviar pelo WhatsApp</h2>
+    <div class="order-grid">
+      <div class="summary">
+        <ul id="sumlist"></ul>
+        <p class="empty" id="sumempty">Nenhum item ainda. Toque no + dos produtos acima.</p>
+        <div class="tot"><span>Total</span><span id="sumtot">R$ 0,00</span></div>
+      </div>
+      <form class="fields" id="form" onsubmit="return false">
+        <label>Estabelecimento<input id="f-loja" autocomplete="organization" placeholder="Nome do café ou deli"></label>
+        <label>Responsável<input id="f-nome" autocomplete="name" placeholder="Seu nome"></label>
+        <label>Entrega desejada<input id="f-data" type="date"></label>
+        <label>Observações<textarea id="f-obs" placeholder="Horário, endereço de entrega, sabores…"></textarea></label>
+        <a class="btn" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido no WhatsApp</a>
+      </form>
+    </div>
+    <div class="terms">
+      <div><b>Preços</b>Valores de revenda por unidade ou peça inteira, válidos para dezembro de 2026.</div>
+      <div><b>Pagamento</b>Pix, chave CNPJ <code id="pix">20.682.636/0001-78</code><button class="copy" type="button" id="copypix">Copiar</button>, ou como combinado com o parceiro.</div>
+      <div><b>Entrega e mínimo</b>Pedido mínimo, frequência e entrega combinados com cada parceiro.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>Grand Café Comércio de Alimentos Ltda · WhatsApp (71) 99611-3533. Itens marcados “ilustrativa” usam foto de referência até termos a nossa. Torta Alemã por Silvia Leite (Wikimedia Commons, CC BY-SA 4.0); Búlgara por Lindsay Cotter (Unsplash).</p>
+</footer>
+
+<div class="cartbar" id="cartbar">
+  <div class="wrap">
+    <span class="info"><span id="cbcount">0 itens</span><b id="cbtot">R$ 0</b></span>
+    <a class="btn" href="#pedido">Finalizar pedido</a>
+  </div>
+</div>
+
+<script>
+const WA = '5571996113533';
+const T12 = [['12 fatias',130],['6 fatias',75]];
+// [id, nome, descrição, foto, ilustrativa?, opções [rótulo, preço]]
+const CATS = [
+ {id:'tortas', nome:'Tortas doces', nota:'Inteiras, pouco doces', itens:[
+  ['trufada','Torta Trufada','Ganache meio amargo, creme trufado e trufas','trufada.jpg',0,T12],
+  ['brownie','Torta Brownie com Doce de Leite','Creme de doce de leite, calda e pedaços de brownie','brownie.jpg',0,T12],
+  ['brigadeiro','Torta Brigadeiro','Recheio cremoso de brigadeiro e flocos de chocolate','brigadeiro.jpg',0,T12],
+  ['casadinho','Torta Casadinho','Massas branca e de chocolate, brigadeiro branco e preto','casadinho.jpg',0,T12],
+  ['havaiana','Torta Havaiana','Coco e abacaxi com chantilly','havaiana.jpg',0,T12],
+  ['quindim','Torta de Quindim','Recheio de coco e duas camadas de quindim','quindim.jpg',0,T12],
+  ['ninho','Torta Ninho com Nutella','','',0,T12],
+  ['alema','Torta Alemã','Biscoito, creme de chocolate branco e cobertura meio amarga','alema.jpg',1,[['Inteira',130]]],
+  ['cheesecake','Cheesecake de morango','Base de biscoito e calda de morango','cheesecake.jpg',0,[['Inteira',90],['Individual',13]]],
+  ['bulgara','Torta Búlgara','','bulgara.jpg',1,[['Inteira',75]]],
+  ['tapioca','Torta de Tapioca','','',0,[['6 fatias',75]]],
+ ]},
+ {id:'salgadas', nome:'Tortas salgadas', nota:'Inteiras ou individual', itens:[
+  ['t-camarao','Torta de Camarão','Creme de camarão, camarão refogado e requeijão','camarao.jpg',0,[['8 fatias',150],['6 fatias',120]]],
+  ['t-fumeiro','Torta Sertaneja','Fumeiro com banana-da-terra e requeijão','sertaneja.jpg',0,[['8 fatias',150],['6 fatias',120]]],
+  ['t-frango','Torta de Frango individual','','torta-frango.jpg',0,[['Unidade',14]]],
+ ]},
+ {id:'salgados', nome:'Salgados', nota:'Preço por unidade', itens:[
+  ['coxinha','Coxinha','','coxinha.jpg',1,[['Frango',5.8],['Frango com requeijão',5.8]]],
+  ['pastel','Pastel de forno','','pastel.jpg',1,[['Frango',5.8],['Bacalhau',5.8],['Camarão',5.8],['Queijo',5.8]]],
+  ['pastel-frito','Pastel frito de carne','','pastel-forno.jpg',1,[['Unidade',5.8]]],
+  ['empada','Empada','','empada.jpg',1,[['Frango',4.8],['Camarão',4.8],['Bacalhau',4.8]]],
+  ['quibe','Quibe de carne','','kibe.jpg',1,[['Unidade',5.8]]],
+  ['saltenha','Saltenha de carne','','saltenha.jpg',1,[['Unidade',5.8]]],
+  ['enroladinho','Enroladinho','','enroladinho.jpg',1,[['Misto',5.8],['Salsicha',5.8]]],
+  ['pao-delicia','Pão delícia','','pao-delicia.jpg',1,[['Grande',5.8],['Pequeno',4]]],
+  ['banana-real','Banana real','','',0,[['Unidade',5.8]]],
+ ]},
+ {id:'doces', nome:'Doces individuais', nota:'Preço por unidade', itens:[
+  ['quindim-un','Quindim','','quindim-un.jpg',0,[['Unidade',7]]],
+  ['brownie-un','Brownie','','brownie-fatia.jpg',0,[['Unidade',6.5]]],
+  ['pudim','Pudim','','',0,[['Unidade',7]]],
+  ['petit','Petit gâteau','','',0,[['Unidade',11]]],
+  ['docinhos','Docinhos','','',0,[['Brigadeiro',4.5],['Beijinho',4.5],['Casadinho',4.5],['Bombom de nozes',4.9]]],
+ ]},
+ {id:'bolos', nome:'Bolos caseiros', nota:'Bolo inteiro', itens:[
+  ['bolo','Bolo caseiro','R$ 65 cada sabor','bolo.jpg',1,[['Ameixa',65],['Cenoura com cobertura',65],['Chocolate com cobertura',65],['Formigueiro',65],['Laranja',65],['Mesclado',65],['Tradicional',65]]],
+ ]},
+ {id:'pratos', nome:'Pratos e porções', nota:'Congelados, prontos para aquecer', itens:[
+  ['lasanha','Lasanha à bolonhesa','','',0,[['Unidade',23]]],
+  ['strogonoff','Strogonoff (prato 280 g)','','',0,[['Filé',26.45],['Frango',17.25]]],
+  ['parmegiana','Parmegiana (100 g)','','',0,[['Filé',28.75],['Frango',18.4]]],
+  ['molhos','Molhos','Fotos do nosso salão','bolonhesa.jpg',0,[['Bolonhesa',18.4],['Quatro queijos',23],['Camarão',9.2]]],
+  ['sopa','Sopas','','sopa.jpg',1,[['Abóbora',9.78],['Caldo verde',9.78],['Carne',9.78],['Frango',9.78],['Feijão',9.78]]],
+  ['escondidinho','Escondidinho (porções para montar)','','escondidinho.jpg',1,[['Camarão 80 g',13.8],['Carne seca 25 g',8.05],['Carne de fumeiro 25 g',2.88],['Frango 30 g',2.88],['Purê de aipim 250 g',5.75],['Purê de banana-da-terra',7.48]]],
+  ['crepe','Recheios de crepe','','',0,[['Frango 100 g',8.05],['Strogonoff 200 g',17.83]]],
+  ['pao-misto','Pão misto (porção)','','',0,[['Porção',4.6]]],
+ ]},
+];
+
+const brl = v => 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2, maximumFractionDigits:2});
+const brl0 = v => 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0, maximumFractionDigits:2});
+const qty = {}; const lines = {};
+const nav = document.getElementById('catnav'), cat = document.getElementById('catalog');
+
+CATS.forEach(c=>{
+  nav.insertAdjacentHTML('beforeend', `<a href="#${c.id}">${c.nome}</a>`);
+  const s = document.createElement('section'); s.className='cat'; s.id=c.id;
+  s.innerHTML = `<div class="cat-head"><h2>${c.nome}</h2><p>${c.nota}</p></div><div class="list"></div>`;
+  const list = s.querySelector('.list');
+  c.itens.forEach(([id,nome,desc,foto,ilus,opts])=>{
+    const el = document.createElement('article'); el.className='item'+(foto?'':' noimg');
+    el.innerHTML = (foto?`<div class="thumb"><img src="img/${foto}" alt="${nome}" loading="lazy">${ilus?'<i>ilustrativa</i>':''}</div>`:'')+
+      `<div><h3>${nome}</h3>${desc?`<p class="desc">${desc}</p>`:''}<div class="opts"></div></div>`;
+    const box = el.querySelector('.opts');
+    opts.forEach(([lbl,pr],i)=>{
+      const k = id+'-'+i;
+      const label = opts.length===1 && /^(Unidade|Inteira|Porção)$/.test(lbl) ? nome : `${nome} · ${lbl}`;
+      lines[k] = {label, pr}; qty[k]=0;
+      box.insertAdjacentHTML('beforeend', `<div class="opt"><span class="lbl">${lbl}</span><span class="pr">${brl0(pr)}</span>
+        <span class="step" data-k="${k}"><button type="button" aria-label="Menos ${label}" data-d="-1">−</button><output>0</output><button type="button" aria-label="Mais ${label}" data-d="1">+</button></span></div>`);
+    });
+    list.appendChild(el);
+  });
+  cat.appendChild(s);
+});
+
+cat.addEventListener('click', e=>{
+  const b = e.target.closest('button[data-d]'); if(!b) return;
+  const st = b.parentElement, k = st.dataset.k;
+  qty[k] = Math.max(0, qty[k] + +b.dataset.d);
+  st.querySelector('output').textContent = qty[k];
+  st.classList.toggle('on', qty[k]>0);
+  render();
+});
+
+const d = new Date(); d.setDate(d.getDate()+2);
+document.getElementById('f-data').min = d.toISOString().slice(0,10);
+['f-loja','f-nome','f-data','f-obs'].forEach(id=>document.getElementById(id).addEventListener('input', render));
+
+function render(){
+  const sel = Object.keys(qty).filter(k=>qty[k]>0);
+  let tot=0, n=0; const ul = document.getElementById('sumlist'); ul.innerHTML='';
+  sel.forEach(k=>{ const v=qty[k]*lines[k].pr; tot+=v; n+=qty[k];
+    ul.insertAdjacentHTML('beforeend', `<li><span>${qty[k]}× ${lines[k].label}</span><span>${brl(v)}</span></li>`); });
+  document.getElementById('sumempty').hidden = sel.length>0;
+  document.getElementById('sumtot').textContent = brl(tot);
+  document.getElementById('cbcount').textContent = n + (n===1?' item':' itens');
+  document.getElementById('cbtot').textContent = brl(tot);
+  document.getElementById('cartbar').classList.toggle('show', n>0);
+  const loja = document.getElementById('f-loja').value.trim(), nome = document.getElementById('f-nome').value.trim();
+  const data = document.getElementById('f-data').value, obs = document.getElementById('f-obs').value.trim();
+  const msg = ['Olá! Pedido de revenda pelo catálogo:', '',
+    ...sel.map(k=>`• ${qty[k]}x ${lines[k].label} – ${brl(qty[k]*lines[k].pr)}`), '',
+    `Total: ${brl(tot)}`,
+    loja?`Estabelecimento: ${loja}`:'', nome?`Responsável: ${nome}`:'',
+    data?`Entrega desejada: ${data.split('-').reverse().join('/')}`:'', obs?`Obs.: ${obs}`:''
+  ].filter((l,i,a)=>l!=='' || (a[i-1]!=='' && i>0)).join('\n');
+  const a = document.getElementById('send');
+  a.href = 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  a.setAttribute('aria-disabled', sel.length? 'false':'true');
+}
+render();
+
+document.getElementById('copypix').addEventListener('click', e=>{
+  const t = '20682636000178';
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>{e.target.textContent='Copiado'}).catch(()=>{});
+});
+</script>
+</body>
+</html>
