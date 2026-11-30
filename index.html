@@ -142,7 +142,7 @@ footer{padding-block:26px 12px}
 .modal p{margin:0 0 8px; font-size:16px; line-height:1.45}
 .modal ol{text-align:left; margin:14px 0 20px; padding-left:22px; font-size:15px; line-height:1.5}
 .modal ol li{margin:4px 0}
-.modal .ok{display:block; width:100%; border:0; border-radius:12px; padding:15px; background:#25d366; color:#fff; font:600 16px 'Work Sans',sans-serif; cursor:pointer}
+.modal .ok{display:block; width:100%; border:0; border-radius:12px; padding:15px; background:var(--folha); color:#fff; font:600 16px 'Work Sans',sans-serif; cursor:pointer}
 @keyframes mFade{from{opacity:0}to{opacity:1}}
 @keyframes mPop{from{transform:scale(.92); opacity:0}to{transform:none; opacity:1}}
 </style>
@@ -214,7 +214,6 @@ footer{padding-block:26px 12px}
 
 <div class="modal" id="finmodal" role="dialog" aria-modal="true" aria-labelledby="fintitle">
   <div class="box">
-    <div class="ico">😊</div>
     <h3 id="fintitle">Quase lá!</h3>
     <p>Seu pedido já está separado. Para finalizar é bem simples:</p>
     <ol><li>Preencha seus dados logo abaixo</li><li>Toque em <b>Enviar pedido no WhatsApp</b></li></ol>
@@ -290,7 +289,7 @@ function render(){
   const a=document.getElementById('send'); a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg); a.setAttribute('aria-disabled',sel.length?'false':'true');
 }
 render();
-document.getElementById('copypix').addEventListener('click',e=>{(navigator.clipboard?navigator.clipboard.writeText('20682636000178'):Promise.reject()).then(()=>e.target.textContent='Chave copiada ✓').catch(()=>{});});
+document.getElementById('copypix').addEventListener('click',e=>{(navigator.clipboard?navigator.clipboard.writeText('20682636000178'):Promise.reject()).then(()=>e.target.textContent='Chave copiada').catch(()=>{});});
 (()=>{const m=document.getElementById('finmodal');
 document.getElementById('finbtn').addEventListener('click',e=>{e.preventDefault();m.classList.add('on');document.getElementById('finok').focus();});
 const go=()=>{m.classList.remove('on');document.getElementById('pedido').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('f-nome').focus({preventScroll:true}),600);};
