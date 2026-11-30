@@ -65,6 +65,12 @@ a{color:inherit}
 
 .btn{display:inline-flex; align-items:center; gap:10px; background:var(--caramelo); color:#fff; text-decoration:none; padding:14px 24px; border-radius:2px; font-weight:600; font-size:.82rem; letter-spacing:.12em; text-transform:uppercase}
 .btn:hover{background:var(--cafe)}
+.btn-ghost{background:transparent; color:var(--cacau); border:1px solid var(--cacau)}
+.btn-ghost:hover{background:var(--cacau); color:var(--leite)}
+.howto{background:var(--leite); border:1px solid var(--linha); border-radius:4px; padding:16px 18px; margin:0 0 20px; max-width:46ch}
+.howto-t{font-family:var(--f-title); font-size:1.15rem; margin-bottom:6px}
+.howto ol{margin:0; padding-left:1.2em; display:grid; gap:4px; font-size:.95rem; color:var(--suave)}
+.howto b{color:var(--cacau); font-weight:600}
 .contact{margin-top:14px; font-size:.9rem; color:var(--suave); display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px}
 .contact code{font-family:var(--f-text); color:var(--cacau); font-weight:600; user-select:all}
 .copy{background:none; border:0; border-bottom:1px solid var(--linha); font:inherit; font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--suave); cursor:pointer; padding:2px 0}
@@ -180,7 +186,6 @@ body.has-cart{padding-bottom:76px}
   </div>
   <h1>Tortas<br>autorais</h1>
   <p class="cover-sub">Catálogo de encomendas</p>
-  <a class="btn" href="#pedido">Encomendar</a>
 </header>
 
 <section class="hero"><div class="wrap">
@@ -188,8 +193,15 @@ body.has-cart{padding-bottom:76px}
     <span class="tag">Tortas autorais feitas em Salvador</span>
     <h2 class="hero-title">Para paladares que pedem <em>menos açúcar</em> e mais sabor.</h2>
     <p class="lede">Receitas nossas, montadas à mão na nossa produção em Salvador. Escolhemos cada ingrediente e equilibramos cada torta para que o sabor venha antes do doce.</p>
-    <a class="btn" href="#pedido">Montar meu pedido</a>
-    <div class="contact">WhatsApp <code id="fone">(71) 99611-3533</code><button class="copy" id="copy-top" type="button" data-copy="71996113533">Copiar</button></div>
+    <div class="howto">
+      <p class="howto-t">Como fazer o seu pedido</p>
+      <ol>
+        <li>Toque em <b>+ Adicionar</b> no tamanho da torta que você quer.</li>
+        <li>Quando terminar, toque em <b>Finalizar pedido</b>, na barra de baixo ou no fim do catálogo.</li>
+        <li>Informe seu nome e a data de retirada e envie o pedido pelo WhatsApp.</li>
+      </ol>
+    </div>
+    <a class="btn btn-ghost" href="https://wa.me/5571996113533?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20as%20tortas%20do%20cat%C3%A1logo." target="_blank" rel="noopener">Tire aqui suas dúvidas</a>
   </div>
   <figure>
     <img src="img/trufada.jpg" alt="Torta Trufada inteira, com ganache de chocolate meio amargo e trufas" width="900" height="568">
