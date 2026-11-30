@@ -98,7 +98,7 @@ section.cat{padding-top:28px}
 .summary .tot{margin-top:12px; padding-top:10px; border-top:1px solid rgba(251,247,241,.25); display:flex; justify-content:space-between; font-family:var(--f-title); font-size:1.3rem}
 .fields{display:grid; gap:12px}
 .fields label{display:grid; gap:4px; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--barro)}
-.fields input,.fields textarea{font:inherit; font-size:1rem; letter-spacing:0; text-transform:none; color:var(--cacau); background:var(--leite); border:0; border-radius:3px; padding:10px 12px; width:100%}
+.fields input,.fields textarea,.fields select{font:inherit; font-size:1rem; letter-spacing:0; text-transform:none; color:var(--cacau); background:var(--leite); border:0; border-radius:3px; padding:10px 12px; width:100%}
 .fields textarea{min-height:70px; resize:vertical}
 .btn{display:inline-flex; justify-content:center; align-items:center; gap:10px; background:var(--caramelo); color:#fff; text-decoration:none; padding:14px 22px; border-radius:2px; font-weight:600; font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; border:0; cursor:pointer}
 .btn:hover{background:#a3621f}
@@ -136,7 +136,7 @@ footer{padding-block:22px 10px; font-size:.76rem; color:var(--suave)}
   <div class="how">
     <div><b>1. Escolha</b><span>Use o + em cada item. O total aparece embaixo.</span></div>
     <div><b>2. Envie</b><span>Preencha o estabelecimento e mande o pedido pelo WhatsApp.</span></div>
-    <div><b>3. Confirmamos</b><span>Retornamos com a data de entrega e o pagamento.</span></div>
+    <div><b>3. Confirmamos</b><span>Pedidos com 48 h de antecedência. Confirmamos entrega ou retirada.</span></div>
   </div>
 </div>
 
@@ -157,7 +157,8 @@ footer{padding-block:22px 10px; font-size:.76rem; color:var(--suave)}
       <form class="fields" id="form" onsubmit="return false">
         <label>Estabelecimento<input id="f-loja" autocomplete="organization" placeholder="Nome do café ou deli"></label>
         <label>Responsável<input id="f-nome" autocomplete="name" placeholder="Seu nome"></label>
-        <label>Entrega desejada<input id="f-data" type="date"></label>
+        <label>Como receber<select id="f-modo"><option value="Entrega no meu endereço (consultar se atende)">Entrega no meu endereço (a confirmar)</option><option value="Retirada na produção (Pernambués)">Retirada na produção (Pernambués)</option></select></label>
+        <label>Data desejada (mín. 48 h)<input id="f-data" type="date"></label>
         <label>Observações<textarea id="f-obs" placeholder="Horário, endereço de entrega, sabores…"></textarea></label>
         <a class="btn" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido no WhatsApp</a>
       </form>
@@ -165,7 +166,7 @@ footer{padding-block:22px 10px; font-size:.76rem; color:var(--suave)}
     <div class="terms">
       <div><b>Preços</b>Valores de revenda por unidade ou peça inteira, válidos para dezembro de 2026.</div>
       <div><b>Pagamento</b>Pix, chave CNPJ <code id="pix">20.682.636/0001-78</code><button class="copy" type="button" id="copypix">Copiar</button>, ou como combinado com o parceiro.</div>
-      <div><b>Entrega e mínimo</b>Pedido mínimo, frequência e entrega combinados com cada parceiro.</div>
+      <div><b>Entrega</b>Pedidos com no mínimo 48 h de antecedência. Consultamos se entregamos no seu endereço; se não, a retirada é na nossa produção, em Pernambués.</div>
     </div>
   </div>
 </section>
@@ -275,7 +276,7 @@ cat.addEventListener('click', e=>{
 
 const d = new Date(); d.setDate(d.getDate()+2);
 document.getElementById('f-data').min = d.toISOString().slice(0,10);
-['f-loja','f-nome','f-data','f-obs'].forEach(id=>document.getElementById(id).addEventListener('input', render));
+['f-loja','f-nome','f-modo','f-data','f-obs'].forEach(id=>{const e=document.getElementById(id); e.addEventListener('input', render); e.addEventListener('change', render);});
 
 function render(){
   const sel = Object.keys(qty).filter(k=>qty[k]>0);
@@ -293,7 +294,7 @@ function render(){
     ...sel.map(k=>`• ${qty[k]}x ${lines[k].label} – ${brl(qty[k]*lines[k].pr)}`), '',
     `Total: ${brl(tot)}`,
     loja?`Estabelecimento: ${loja}`:'', nome?`Responsável: ${nome}`:'',
-    data?`Entrega desejada: ${data.split('-').reverse().join('/')}`:'', obs?`Obs.: ${obs}`:''
+    `Recebimento: ${document.getElementById('f-modo').value}`, data?`Data desejada: ${data.split('-').reverse().join('/')}`:'', obs?`Obs.: ${obs}`:''
   ].filter((l,i,a)=>l!=='' || (a[i-1]!=='' && i>0)).join('\n');
   const a = document.getElementById('send');
   a.href = 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
