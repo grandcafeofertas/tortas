@@ -178,7 +178,7 @@ footer{padding-block:22px 10px; font-size:.76rem; color:var(--suave)}
     </div>
     <div class="terms">
       <div><b>Preços</b>Valores de revenda por unidade ou peça inteira, válidos para dezembro de 2026.</div>
-      <div><b>Pagamento</b>Pix, chave CNPJ <code id="pix">20.682.636/0001-78</code><button class="copy" type="button" id="copypix">Copiar</button>, ou como combinado com o parceiro.</div>
+      <div><b>Pagamento</b>Pix, chave CNPJ <code id="pix">20.682.636/0002-59</code><button class="copy" type="button" id="copypix">Copiar</button>, ou como combinado com o parceiro.</div>
       <div><b>Entrega ou retirada</b>Pedidos com no mínimo 48 h de antecedência. A modalidade depende da localidade e deve ser consultada: entrega no seu endereço, quando atendemos a região, ou retirada na nossa produção, em Pernambués.</div>
     </div>
   </div>
@@ -315,7 +315,7 @@ function render(){
 render();
 
 document.getElementById('copypix').addEventListener('click', e=>{
-  const t = '20682636000178';
+  const t = '20682636000259';
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>{e.target.textContent='Copiado'}).catch(()=>{});
 });
 (()=>{const m=document.getElementById('finmodal');
