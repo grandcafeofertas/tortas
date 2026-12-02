@@ -82,12 +82,12 @@ p{margin:0}
 @media (max-width:560px){.card .ph{aspect-ratio:16/9}}
 .ph .soon{position:absolute; left:14px; bottom:12px; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--barro); opacity:.8}
 .ph .ilus{position:absolute; left:8px; bottom:8px; background:rgba(58,36,24,.78); color:var(--barro); font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; padding:3px 6px; border-radius:2px}
-.ph .award{position:absolute; right:8px; top:8px; width:76px; height:76px; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.ph .award{position:absolute; right:8px; top:8px; width:88px; height:88px; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
 .award svg{width:100%; height:100%; display:block}
 .award .o{fill:var(--terracota)}
 .award .i{fill:none; stroke:rgba(255,255,255,.55); stroke-width:1}
 .award text{fill:#fff; text-anchor:middle; font-family:var(--f-text)}
-.award .r{font-size:7.6px; font-weight:600; letter-spacing:.6px; text-transform:uppercase; text-anchor:start}
+.award .r{font-size:6.6px; font-weight:600; letter-spacing:.3px; text-transform:uppercase; text-anchor:start}
 .award .t1{font-size:11px; font-weight:600; letter-spacing:2px}
 .award .t2{font-family:var(--f-title); font-size:24px}
 .in{padding:12px 14px 14px; display:flex; flex-direction:column; gap:8px; flex:1}
@@ -174,7 +174,7 @@ footer{padding-block:26px 12px}
   <div class="cv-seal" aria-hidden="true">
     <div class="ph"></div>
     <svg viewBox="0 0 100 100"><defs><path id="cvring" d="M50,50 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-    <text><textPath href="#cvring" textLength="287">Tortas autorais · Pouco doce · Feitas em Salvador · Top 10 Correio da Bahia ·</textPath></text></svg>
+    <text><textPath href="#cvring" textLength="287">Tortas autorais · Pouco doce · Top 10 de Salvador · Correio e Alô Alô Bahia ·</textPath></text></svg>
   </div>
   <p class="kicker">Catálogo de tortas</p>
   <h1>Menos açúcar, mais sabor.</h1>
@@ -274,7 +274,7 @@ P.forEach(([cat,nome,sub,foto,ilus,sc,sizes,badge],pi)=>{
   const el=document.createElement('article'); el.className='card'; el.dataset.cat=cat;
   const scales=[sc.c!=null&&['cacau','Cacau',sc.c], sc.f!=null&&['fruta','Fruta',sc.f], sc.d!=null&&['doce','Doçura',sc.d]].filter(Boolean)
     .map(([k,l,n])=>`<span class="sc ${k}">${l} ${dots(n)}</span>`).join('');
-  el.innerHTML=`<div class="ph">${foto?`<img src="img/${foto}" alt="Torta ${nome}" loading="lazy">`:'<span class="soon">Foto em breve</span>'}${ilus?'<span class="ilus">Foto ilustrativa</span>':''}${badge?`<span class="award" role="img" aria-label="Top 10 no Concurso de Tortas do Correio da Bahia"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="aw${pi}" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><circle cx="50" cy="50" r="48" class="o"/><circle cx="50" cy="50" r="29" class="i"/><text class="r"><textPath href="#aw${pi}" textLength="228">Concurso de Tortas · Correio da Bahia ·</textPath></text><text x="50" y="47" class="t1">TOP</text><text x="50" y="66" class="t2">10</text></svg></span>`:''}</div>
+  el.innerHTML=`<div class="ph">${foto?`<img src="img/${foto}" alt="Torta ${nome}" loading="lazy">`:'<span class="soon">Foto em breve</span>'}${ilus?'<span class="ilus">Foto ilustrativa</span>':''}${badge?`<span class="award" role="img" aria-label="Top 10 de Salvador no Concurso de Tortas do Correio e Alô Alô Bahia"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="aw${pi}" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><circle cx="50" cy="50" r="48" class="o"/><circle cx="50" cy="50" r="29" class="i"/><text class="r"><textPath href="#aw${pi}" textLength="228">Concurso de Tortas · Correio e Alô Alô Bahia ·</textPath></text><text x="50" y="47" class="t1">TOP</text><text x="50" y="66" class="t2">10</text></svg></span>`:''}</div>
    <div class="in"><div><h3>${nome}</h3><p class="sub">${sub}</p></div>${scales?`<div class="scales">${scales}</div>`:''}<div class="sizes"></div></div>`;
   const box=el.querySelector('.sizes');
   sizes.forEach(([lbl,pr],i)=>{
