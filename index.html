@@ -44,7 +44,12 @@ p{margin:0}
 .cv-seal text{font-family:var(--f-text); font-weight:600; font-size:4.6px; letter-spacing:1.2px; text-transform:uppercase; fill:var(--leite)}
 @media (prefers-reduced-motion:no-preference){.cv-seal svg{animation:spin 60s linear infinite}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.cover h1{font-size:clamp(2.4rem,7vw,3.6rem); line-height:1; color:var(--leite)}
+.cover h1{font-size:clamp(2.3rem,8.4vw,3.8rem); line-height:1.02; color:var(--leite); max-width:12ch}
+.cover .sub{margin:-2px 0 2px; font-size:clamp(1rem,3.8vw,1.2rem); color:#e7b47a; letter-spacing:.02em}
+.facts-q{list-style:none; margin:4px 0 6px; padding:0; display:flex; gap:22px; justify-content:center; flex-wrap:wrap}
+.facts-q li{display:flex; align-items:center; gap:10px; text-align:left; font-size:.9rem; line-height:1.3; color:var(--barro)}
+.facts-q b{color:var(--leite); font-weight:600}
+.facts-q svg{flex:none; width:38px; height:38px; padding:8px; border-radius:50%; background:rgba(251,247,241,.1); fill:none; stroke:#e7b47a; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
 .kicker{font-size:.78rem; letter-spacing:.22em; text-transform:uppercase; color:var(--barro); margin-bottom:-6px}
 .slogan{font-family:var(--f-title); font-size:clamp(1.25rem,4.6vw,1.6rem); color:#e7b47a; margin:-4px 0 0}
 .intro{max-width:36ch; font-size:1rem; line-height:1.5; color:var(--barro)}
@@ -114,7 +119,11 @@ p{margin:0}
 .fields textarea{min-height:60px; resize:vertical}
 .pix{font-size:.86rem; color:var(--barro); background:rgba(251,247,241,.06); border-radius:4px; padding:10px 12px}
 .pix code{font-family:var(--f-text); font-weight:600; color:var(--leite); user-select:all}
-.copybtn{margin-top:10px; font:inherit; font-size:.78rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:var(--folha); border:0; border-radius:2px; padding:10px 16px; cursor:pointer}
+.pixrow{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px}
+.pixkey{display:flex; flex-direction:column; line-height:1.25}
+.pixkey small{font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--barro); opacity:.8}
+.pixkey code{font-size:.95rem; white-space:nowrap}
+.copybtn{margin-top:0; white-space:nowrap; flex:none; font:inherit; font-size:.78rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:var(--folha); border:0; border-radius:2px; padding:10px 16px; cursor:pointer}
 .copybtn:hover{background:#3e5630}
 .copy{background:none; border:0; border-bottom:1px solid rgba(251,247,241,.4); font:inherit; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--barro); cursor:pointer; padding:1px 0; margin-left:6px}
 .btn[aria-disabled="true"]{opacity:.5; pointer-events:none}
@@ -143,6 +152,7 @@ footer{padding-block:26px 12px}
 .modal p{margin:0 0 8px; font-size:16px; line-height:1.45}
 .modal ol{text-align:left; margin:14px 0 20px; padding-left:22px; font-size:15px; line-height:1.5}
 .modal ol li{margin:4px 0}
+.modal .prazonote{margin:-8px 0 18px; padding:10px 12px; border-radius:10px; background:var(--terracota); color:#fff; font-size:15px}
 .modal .pixnote{margin:-6px 0 18px; padding:10px 12px; border-radius:10px; background:var(--barro); font-size:15px}
 .modal .ok{display:block; width:100%; border:0; border-radius:12px; padding:15px; background:var(--folha); color:#fff; font:600 16px 'Work Sans',sans-serif; cursor:pointer}
 @keyframes mFade{from{opacity:0}to{opacity:1}}
@@ -160,9 +170,12 @@ footer{padding-block:26px 12px}
     <text><textPath href="#cvring" textLength="287">Tortas autorais · Feitas à mão em Salvador · Pouco doce · Top 10 da cidade ·</textPath></text></svg>
   </div>
   <p class="kicker">Catálogo de tortas</p>
-  <h1>Tortas autorais</h1>
-  <p class="slogan">Menos açúcar, mais sabor.</p>
-  <p class="intro">Para paladares exigentes: ingredientes escolhidos, chocolate meio amargo e doçura na medida. Peça com 48 h, pague no Pix e retire no Shopping Bela Vista.</p>
+  <h1>Menos açúcar, mais sabor.</h1>
+  <p class="sub">Tortas tradicionais, doce na medida</p>
+  <ul class="facts-q">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Pedidos com<br><b>48 h de antecedência</b></span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Retirada no<br><b>Shopping Bela Vista</b></span></li>
+  </ul>
   <div class="cover-cta">
     <a class="btn" href="#tortas">Ver tortas</a>
     <a class="btn ghost" href="https://wa.me/5571996113533?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20as%20tortas." target="_blank" rel="noopener">Dúvidas</a>
@@ -190,7 +203,7 @@ footer{padding-block:26px 12px}
         <label>Seu nome<input id="f-nome" autocomplete="name"></label>
         <label>Data da retirada<input id="f-data" type="date"></label>
         <label>Observações<textarea id="f-obs" placeholder="Opcional"></textarea></label>
-        <div class="pix"><p>Pix antecipado · chave CNPJ <code>20.682.636/0001-78</code><br>Grand Café Comércio de Alimentos Ltda. Envie o comprovante na conversa.</p><button class="copybtn" type="button" id="copypix">Copiar chave Pix</button></div>
+        <div class="pix"><p>Pix antecipado. Grand Café Comércio de Alimentos Ltda. Envie o comprovante na conversa.</p><div class="pixrow"><span class="pixkey"><small>Chave Pix · CNPJ</small><code>20.682.636/0001-78</code></span><button class="copybtn" type="button" id="copypix">Copiar chave</button></div></div>
         <a class="btn" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido no WhatsApp</a>
       </form>
     </div>
@@ -221,6 +234,7 @@ footer{padding-block:26px 12px}
     <p>Seu pedido já está separado. Para finalizar é bem simples:</p>
     <ol><li>Preencha seus dados logo abaixo</li><li>Toque em <b>Enviar pedido no WhatsApp</b></li></ol>
     <p class="pixnote">Pagamento por <b>Pix antecipado</b>. A chave Pix está logo abaixo, é só copiar.</p>
+    <p class="prazonote">Atenção: os pedidos precisam ser feitos com <b>48 h de antecedência</b>.</p>
     <button class="ok" type="button" id="finok">Entendi, preencher meus dados</button>
   </div>
 </div>
