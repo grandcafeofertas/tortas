@@ -154,8 +154,8 @@ footer{padding-block:26px 12px}
 .cartbar .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:10px}
 .cartbar b{font-family:var(--f-title); font-weight:400; font-size:1.2rem; margin-left:6px}
 .cartbar .btn{padding:11px 16px}
-.ttl{display:flex; align-items:center; gap:8px}
-.infob{flex:none; width:30px; height:30px; padding:0; border:0; border-radius:50%; background:var(--barro); cursor:pointer; display:grid; place-items:center}
+.ttl{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.infob{flex:none; height:28px; padding:0 10px 0 4px; border:0; border-radius:999px; background:var(--barro); cursor:pointer; display:inline-flex; align-items:center; gap:4px; font:600 .72rem var(--f-text); letter-spacing:.04em; color:var(--terracota)}
 .infob svg{width:20px; height:20px; fill:none; stroke:var(--terracota); stroke-width:2; stroke-linecap:round}
 .infob:hover{background:#e6d6c2}
 .modal .box.ibox{text-align:left; padding:0 0 20px; overflow:hidden; max-height:90vh; overflow-y:auto}
@@ -206,7 +206,7 @@ footer{padding-block:26px 12px}
 <nav class="bar" aria-label="Filtrar tortas"><div class="wrap" id="filters"></div></nav>
 
 <main class="wrap" id="tortas">
-  <div class="legend" aria-hidden="true"><span><b>Escalas de 1 a 5:</b></span><span><i class="lg" style="background:var(--cacau)"></i>Cacau</span><span><i class="lg" style="background:var(--terracota)"></i>Doçura</span><span><i class="lg" style="background:var(--folha)"></i>Fruta</span><span>Toque em + para pedir</span></div>
+  <div class="legend" aria-hidden="true"><span><b>Escalas de 1 a 5:</b></span><span><i class="lg" style="background:var(--cacau)"></i>Cacau</span><span><i class="lg" style="background:var(--terracota)"></i>Doçura</span><span><i class="lg" style="background:var(--folha)"></i>Fruta</span><span>Toque em + para pedir · em Saiba mais para conhecer a torta</span></div>
   <div class="grid" id="grid"></div>
 </main>
 
@@ -314,7 +314,7 @@ P.forEach(([cat,nome,sub,foto,ilus,sc,sizes,badge],pi)=>{
   const scales=[sc.c!=null&&['cacau','Cacau',sc.c], sc.f!=null&&['fruta','Fruta',sc.f], sc.d!=null&&['doce','Doçura',sc.d]].filter(Boolean)
     .map(([k,l,n])=>`<span class="sc ${k}">${l} ${dots(n)}</span>`).join('');
   el.innerHTML=`<div class="ph">${foto?`<img src="img/${foto}" alt="Torta ${nome}" loading="lazy">`:'<span class="soon">Foto em breve</span>'}${ilus?'<span class="ilus">Foto ilustrativa</span>':''}${badge?`<span class="award" role="img" aria-label="Top 10 de Salvador no Concurso de Tortas do Correio e Alô Alô Bahia"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="aw${pi}" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><circle cx="50" cy="50" r="48" class="o"/><circle cx="50" cy="50" r="29" class="i"/><text class="r"><textPath href="#aw${pi}" textLength="228">Concurso de Tortas · Correio e Alô Alô Bahia ·</textPath></text><text x="50" y="47" class="t1">TOP</text><text x="50" y="66" class="t2">10</text></svg></span>`:''}</div>
-   <div class="in"><div><div class="ttl"><h3>${nome}</h3>${INFO[nome]?`<button type="button" class="infob" data-p="${pi}" aria-label="Saiba mais sobre ${nome}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg></button>`:''}</div><p class="sub">${sub}</p></div>${scales?`<div class="scales">${scales}</div>`:''}<div class="sizes"></div></div>`;
+   <div class="in"><div><div class="ttl"><h3>${nome}</h3>${INFO[nome]?`<button type="button" class="infob" data-p="${pi}" aria-label="Saiba mais sobre ${nome}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg><span>Saiba mais</span></button>`:''}</div><p class="sub">${sub}</p></div>${scales?`<div class="scales">${scales}</div>`:''}<div class="sizes"></div></div>`;
   const box=el.querySelector('.sizes');
   sizes.forEach(([lbl,pr],i)=>{
     const k=pi+'-'+i; qty[k]=0; lines[k]={label:`${nome} (${lbl})`, pr};
