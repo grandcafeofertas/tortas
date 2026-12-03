@@ -154,6 +154,17 @@ footer{padding-block:26px 12px}
 .cartbar .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:10px}
 .cartbar b{font-family:var(--f-title); font-weight:400; font-size:1.2rem; margin-left:6px}
 .cartbar .btn{padding:11px 16px}
+.ttl{display:flex; align-items:center; gap:8px}
+.infob{flex:none; width:30px; height:30px; padding:0; border:0; border-radius:50%; background:var(--barro); cursor:pointer; display:grid; place-items:center}
+.infob svg{width:20px; height:20px; fill:none; stroke:var(--terracota); stroke-width:2; stroke-linecap:round}
+.infob:hover{background:#e6d6c2}
+.modal .box.ibox{text-align:left; padding:0 0 20px; overflow:hidden; max-height:90vh; overflow-y:auto}
+.ibox .iph{aspect-ratio:16/10; background:var(--cacau) center/cover}
+.ibox h3,.ibox p,.ibox .scales{margin-left:22px; margin-right:22px}
+.modal .ibox h3{margin:18px 22px 8px; font-size:24px}
+.modal .ibox p{font-size:15.5px; margin:0 22px 12px}
+.modal .ibox .scales{margin:0 22px 18px}
+.modal .ibox .ok{width:calc(100% - 44px); margin:0 22px}
 .modal{position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(30,18,12,.72); backdrop-filter:blur(3px)}
 .modal.on{display:flex; animation:mFade .25s ease}
 .modal .box{background:var(--leite); color:var(--cacau); max-width:380px; width:100%; border-radius:20px; padding:28px 24px 22px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,.35); animation:mPop .3s ease}
@@ -238,6 +249,15 @@ footer{padding-block:26px 12px}
   </div>
 </div>
 
+<div class="modal" id="infomodal" role="dialog" aria-modal="true" aria-labelledby="infot">
+  <div class="box ibox">
+    <div class="iph" id="infoph"></div>
+    <h3 id="infot"></h3>
+    <p id="infotx"></p>
+    <div class="scales" id="infosc"></div>
+    <button class="ok" type="button" id="infook">Fechar</button>
+  </div>
+</div>
 <div class="modal" id="finmodal" role="dialog" aria-modal="true" aria-labelledby="fintitle">
   <div class="box">
     <h3 id="fintitle">Quase lá!</h3>
@@ -273,12 +293,28 @@ const brl=v=>'R$ '+v.toLocaleString('pt-BR');
 const dots=n=>'<span class="dots">'+[0,1,2,3,4].map(i=>`<i${i<n?' class="on"':''}></i>`).join('')+'</span>';
 const qty={}, lines={};
 const grid=document.getElementById('grid');
+const INFO={
+ 'Trufada':'Massa de chocolate recheada com ganache meio amargo, creme trufado e trufas passadas no cacau. É a nossa torta mais intensa em chocolate, e uma das menos doces.',
+ 'Brownie com Doce de Leite':'A assinatura da casa: camadas de massa de chocolate e creme de doce de leite, com calda de chocolate e pedaços de brownie por cima. Cacau e doçura equilibrados.',
+ 'Brigadeiro':'Massa de chocolate, recheio cremoso de brigadeiro e flocos de chocolate. O sabor clássico de festa, em versão de torta.',
+ 'Casadinho':'Massas branca e de chocolate, com brigadeiro branco e brigadeiro preto. Para quem não quer escolher entre os dois.',
+ 'Brigadeiro Kids':'Massa de chocolate e brigadeiro, coberta de granulado e brigadeiros com confeitos coloridos. Pensada para festa de criança.',
+ 'Búlgara':'Densa e úmida, com sabor profundo de cacau. Para quem quer o chocolate em primeiro plano. Vendida inteira.',
+ 'Alemã':'Camadas de biscoito com creme de chocolate branco, sob cobertura lisa de chocolate meio amargo. Valor sob consulta.',
+ 'Ninho com Nutella':'Creme de leite Ninho com Nutella. Disponível no tamanho de 8 fatias.',
+ 'Quindim':'Recheio de coco e duas camadas de quindim. Foi com ela que entramos no Top 10 de Salvador no Concurso de Tortas do Correio e Alô Alô Bahia, em 2024.',
+ 'Havaiana':'Coco e abacaxi com chantilly, finalizada com coco em fita tostado. Leve e refrescante.',
+ 'Cheesecake de Morango':'Creme de cream cheese assado sobre base de biscoito, com calda de morango. Valor sob consulta.',
+ 'Tapioca':'Tapioca com doce de leite. Um sabor bem baiano.',
+ 'Camarão':'Massa amanteigada, creme de camarão e camarão refogado na panela, em quantidade generosa. Por cima, requeijão de alta qualidade. Na loja, também sai a fatia, sozinha ou com a salada de folhas da casa.',
+ 'Sertaneja':'Massa amanteigada com fumeiro e banana-da-terra, e uma camada generosa de requeijão de alta qualidade. Bem baiana: salgada, com o doce leve da banana. Na loja, também sai a fatia, sozinha ou com a salada de folhas da casa.'
+};
 P.forEach(([cat,nome,sub,foto,ilus,sc,sizes,badge],pi)=>{
   const el=document.createElement('article'); el.className='card'; el.dataset.cat=cat;
   const scales=[sc.c!=null&&['cacau','Cacau',sc.c], sc.f!=null&&['fruta','Fruta',sc.f], sc.d!=null&&['doce','Doçura',sc.d]].filter(Boolean)
     .map(([k,l,n])=>`<span class="sc ${k}">${l} ${dots(n)}</span>`).join('');
   el.innerHTML=`<div class="ph">${foto?`<img src="img/${foto}" alt="Torta ${nome}" loading="lazy">`:'<span class="soon">Foto em breve</span>'}${ilus?'<span class="ilus">Foto ilustrativa</span>':''}${badge?`<span class="award" role="img" aria-label="Top 10 de Salvador no Concurso de Tortas do Correio e Alô Alô Bahia"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="aw${pi}" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><circle cx="50" cy="50" r="48" class="o"/><circle cx="50" cy="50" r="29" class="i"/><text class="r"><textPath href="#aw${pi}" textLength="228">Concurso de Tortas · Correio e Alô Alô Bahia ·</textPath></text><text x="50" y="47" class="t1">TOP</text><text x="50" y="66" class="t2">10</text></svg></span>`:''}</div>
-   <div class="in"><div><h3>${nome}</h3><p class="sub">${sub}</p></div>${scales?`<div class="scales">${scales}</div>`:''}<div class="sizes"></div></div>`;
+   <div class="in"><div><div class="ttl"><h3>${nome}</h3>${INFO[nome]?`<button type="button" class="infob" data-p="${pi}" aria-label="Saiba mais sobre ${nome}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg></button>`:''}</div><p class="sub">${sub}</p></div>${scales?`<div class="scales">${scales}</div>`:''}<div class="sizes"></div></div>`;
   const box=el.querySelector('.sizes');
   sizes.forEach(([lbl,pr],i)=>{
     const k=pi+'-'+i; qty[k]=0; lines[k]={label:`${nome} (${lbl})`, pr};
@@ -317,6 +353,17 @@ function render(){
   const a=document.getElementById('send'); a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg); a.setAttribute('aria-disabled',sel.length?'false':'true');
 }
 render();
+(()=>{const m=document.getElementById('infomodal');
+grid.addEventListener('click',e=>{const b=e.target.closest('.infob'); if(!b)return;
+  const [cat,nome,sub,foto,ilus,sc]=P[+b.dataset.p];
+  const ph=document.getElementById('infoph'); ph.style.backgroundImage=foto?`url('img/${foto}')`:''; ph.hidden=!foto;
+  document.getElementById('infot').textContent=nome; document.getElementById('infotx').textContent=INFO[nome];
+  document.getElementById('infosc').innerHTML=b.closest('.card').querySelector('.scales')?.innerHTML||'';
+  m.classList.add('on'); document.getElementById('infook').focus();});
+const close=()=>m.classList.remove('on');
+document.getElementById('infook').addEventListener('click',close);
+m.addEventListener('click',e=>{if(e.target===m)close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});})();
 document.getElementById('send').addEventListener('click',e=>{
   const n=document.getElementById('f-nome'), d=document.getElementById('f-data');
   const okN=n.value.trim().length>0, okD=!!d.value && d.value>=d.min;
