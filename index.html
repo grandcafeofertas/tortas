@@ -122,6 +122,9 @@ p{margin:0}
 .summary .note{margin-top:8px; font-size:.8rem; color:var(--barro)}
 .fields{display:grid; gap:12px}
 .fields label{display:grid; gap:4px; font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--barro)}
+.ferr{display:block; margin-top:2px; padding:6px 10px; border-radius:3px; background:var(--terracota); color:#fff; font-size:.8rem; letter-spacing:0; text-transform:none; font-weight:600}
+.ferr[hidden]{display:none}
+.fields input.bad{outline:3px solid var(--terracota); outline-offset:1px}
 .fields input,.fields textarea{font:inherit; font-size:1rem; letter-spacing:0; text-transform:none; color:var(--cacau); background:var(--leite); border:0; border-radius:3px; padding:10px 12px; width:100%}
 .fields textarea{min-height:60px; resize:vertical}
 .pix{font-size:.86rem; color:var(--barro); background:rgba(251,247,241,.06); border-radius:4px; padding:10px 12px}
@@ -207,9 +210,9 @@ footer{padding-block:26px 12px}
         <p class="note" id="asknote" hidden>Torta sob consulta: confirmamos o valor por mensagem antes do Pix.</p>
       </div>
       <form class="fields" onsubmit="return false">
-        <label>Seu nome<input id="f-nome" autocomplete="name"></label>
-        <label>Data da retirada<input id="f-data" type="date"></label>
-        <label>Observações<textarea id="f-obs" placeholder="Opcional"></textarea></label>
+        <label>Seu nome<input id="f-nome" autocomplete="name" required><span class="ferr" id="e-nome" hidden>Preencha seu nome para enviar o pedido.</span></label>
+        <label>Data da retirada<input id="f-data" type="date" required><span class="ferr" id="e-data" hidden>Escolha a data da retirada (mínimo 48 h de antecedência).</span></label>
+        <label>Observações (opcional)<textarea id="f-obs" placeholder="Opcional"></textarea></label>
         <div class="pix"><p>Pix antecipado. Grand Café Comércio de Alimentos Ltda. Envie o comprovante na conversa.</p><div class="pixrow"><span class="pixkey"><small>Chave Pix · CNPJ</small><code>20.682.636/0001-78</code></span><button class="copybtn" type="button" id="copypix">Copiar chave</button></div></div>
         <a class="btn" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido no WhatsApp</a>
       </form>
@@ -292,7 +295,7 @@ fl.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return
 grid.addEventListener('click',e=>{const b=e.target.closest('button[data-d]'); if(!b)return;
   const st=b.parentElement,k=st.dataset.k; qty[k]=Math.max(0,qty[k]+ +b.dataset.d);
   st.querySelector('output').textContent=qty[k]; st.classList.toggle('on',qty[k]>0); render();});
-const d=new Date(); d.setDate(d.getDate()+2); document.getElementById('f-data').min=d.toISOString().slice(0,10);
+const d=new Date(); d.setDate(d.getDate()+2); document.getElementById('f-data').min=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 ['f-nome','f-data','f-obs'].forEach(id=>{const e=document.getElementById(id); e.addEventListener('input',render); e.addEventListener('change',render);});
 function render(){
   const sel=Object.keys(qty).filter(k=>qty[k]>0); let tot=0,n=0,ask=false;
@@ -314,6 +317,13 @@ function render(){
   const a=document.getElementById('send'); a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg); a.setAttribute('aria-disabled',sel.length?'false':'true');
 }
 render();
+document.getElementById('send').addEventListener('click',e=>{
+  const n=document.getElementById('f-nome'), d=document.getElementById('f-data');
+  const okN=n.value.trim().length>0, okD=!!d.value && d.value>=d.min;
+  [[n,'e-nome',okN],[d,'e-data',okD]].forEach(([el,id,ok])=>{el.classList.toggle('bad',!ok);document.getElementById(id).hidden=ok;});
+  if(!okN||!okD){e.preventDefault();const f=!okN?n:d;f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>f.focus({preventScroll:true}),400);}
+});
+['f-nome','f-data'].forEach(id=>document.getElementById(id).addEventListener('input',e=>{const el=e.target;const ok=id==='f-nome'?el.value.trim().length>0:(!!el.value&&el.value>=el.min);if(ok){el.classList.remove('bad');document.getElementById(id==='f-nome'?'e-nome':'e-data').hidden=true;}}));
 document.getElementById('copypix').addEventListener('click',e=>{(navigator.clipboard?navigator.clipboard.writeText('20682636000178'):Promise.reject()).then(()=>e.target.textContent='Chave copiada').catch(()=>{});});
 (()=>{const m=document.getElementById('finmodal');
 document.getElementById('finbtn').addEventListener('click',e=>{e.preventDefault();m.classList.add('on');document.getElementById('finok').focus();});
