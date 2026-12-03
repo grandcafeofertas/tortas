@@ -164,6 +164,12 @@ footer{padding-block:26px 12px}
 .modal .ibox h3{margin:18px 22px 8px; font-size:24px}
 .modal .ibox p{font-size:15.5px; margin:0 22px 12px}
 .modal .ibox .scales{margin:0 22px 18px}
+.modal .ibox .ih{font:700 .72rem var(--f-text); letter-spacing:.12em; text-transform:uppercase; color:var(--terracota); margin:4px 22px 6px}
+.ibox .ili{margin:0 22px 12px; padding:0; list-style:none}
+.ibox .ili li{position:relative; padding-left:16px; font-size:15px; line-height:1.4; margin-bottom:5px}
+.ibox .ili li::before{content:""; position:absolute; left:0; top:.55em; width:6px; height:6px; border-radius:50%; background:var(--folha)}
+.modal .ibox .iq{font-style:italic; font-size:14.5px; opacity:.85}
+.ibox .iwa{display:block; text-align:center; margin:0 22px 14px; font:600 .85rem var(--f-text); color:var(--folha); text-decoration:underline; text-underline-offset:3px}
 .modal .ibox .ok{width:calc(100% - 44px); margin:0 22px}
 .modal{position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(30,18,12,.72); backdrop-filter:blur(3px)}
 .modal.on{display:flex; animation:mFade .25s ease}
@@ -253,8 +259,12 @@ footer{padding-block:26px 12px}
   <div class="box ibox">
     <div class="iph" id="infoph"></div>
     <h3 id="infot"></h3>
-    <p id="infotx"></p>
+    <p id="infotx" class="iab"></p>
+    <p class="ih">Por dentro</p>
+    <ul class="ili" id="infoli"></ul>
+    <p class="iq" id="infoq"></p>
     <div class="scales" id="infosc"></div>
+    <a class="iwa" id="infowa" target="_blank" rel="noopener">Ficou com dúvida? Fale com a gente no WhatsApp</a>
     <button class="ok" type="button" id="infook">Fechar</button>
   </div>
 </div>
@@ -294,20 +304,133 @@ const dots=n=>'<span class="dots">'+[0,1,2,3,4].map(i=>`<i${i<n?' class="on"':''
 const qty={}, lines={};
 const grid=document.getElementById('grid');
 const INFO={
- 'Trufada':'Massa de chocolate recheada com ganache meio amargo, creme trufado e trufas passadas no cacau. É a nossa torta mais intensa em chocolate, e uma das menos doces.',
- 'Brownie com Doce de Leite':'A assinatura da casa: camadas de massa de chocolate e creme de doce de leite, com calda de chocolate e pedaços de brownie por cima. Cacau e doçura equilibrados.',
- 'Brigadeiro':'Massa de chocolate, recheio cremoso de brigadeiro e flocos de chocolate. O sabor clássico de festa, em versão de torta.',
- 'Casadinho':'Massas branca e de chocolate, com brigadeiro branco e brigadeiro preto. Para quem não quer escolher entre os dois.',
- 'Brigadeiro Kids':'Massa de chocolate e brigadeiro, coberta de granulado e brigadeiros com confeitos coloridos. Pensada para festa de criança.',
- 'Búlgara':'Densa e úmida, com sabor profundo de cacau. Para quem quer o chocolate em primeiro plano. Vendida inteira.',
- 'Alemã':'Camadas de biscoito com creme de chocolate branco, sob cobertura lisa de chocolate meio amargo. Valor sob consulta.',
- 'Ninho com Nutella':'Creme de leite Ninho com Nutella. Disponível no tamanho de 8 fatias.',
- 'Quindim':'Recheio de coco e duas camadas de quindim. Foi com ela que entramos no Top 10 de Salvador no Concurso de Tortas do Correio e Alô Alô Bahia, em 2024.',
- 'Havaiana':'Coco e abacaxi com chantilly, finalizada com coco em fita tostado. Leve e refrescante.',
- 'Cheesecake de Morango':'Creme de cream cheese assado sobre base de biscoito, com calda de morango. Valor sob consulta.',
- 'Tapioca':'Tapioca com doce de leite. Um sabor bem baiano.',
- 'Camarão':'Massa amanteigada, creme de camarão e camarão refogado na panela, em quantidade generosa. Por cima, requeijão de alta qualidade. Na loja, também sai a fatia, sozinha ou com a salada de folhas da casa.',
- 'Sertaneja':'Massa amanteigada com fumeiro e banana-da-terra, e uma camada generosa de requeijão de alta qualidade. Bem baiana: salgada, com o doce leve da banana. Na loja, também sai a fatia, sozinha ou com a salada de folhas da casa.'
+"Trufada": [
+"A campeã de vendas da casa, para quem ama chocolate de verdade.",
+[
+"Massa de chocolate umedecida",
+"Três camadas de ganache meio amargo",
+"Cobertura trufada e trufas feitas à mão, passadas no cacau"
+],
+"Para quem quer chocolate intenso, com o doce na medida."
+],
+"Brownie com Doce de Leite": [
+"Chocolate e doce de leite na mesma fatia, cremosa e doce na medida.",
+[
+"Massa de bolo com brownie",
+"Recheio de doce de leite de altíssima qualidade",
+"Cobertura exclusiva do Grand Café, à base de doce de leite, bem cremosa"
+],
+"Para quem ama doce de leite, sem exagero no açúcar."
+],
+"Brigadeiro": [
+"O sabor de festa de aniversário, em forma de torta.",
+[
+"Massa de chocolate",
+"Recheio cremoso de brigadeiro e creme de doce de leite com cacau",
+"Cobertura de brigadeiro com flocos crocantes de chocolate"
+],
+"Para quem quer o clássico que agrada a mesa inteira."
+],
+"Casadinho": [
+"Para quem não quer escolher entre brigadeiro branco e preto.",
+[
+"Massas branca e de chocolate",
+"Camadas de brigadeiro branco e brigadeiro preto",
+"Um casadinho de brigadeiro em cima de cada fatia"
+],
+"Boa escolha para festa, agrada adultos e crianças."
+],
+"Brigadeiro Kids": [
+"A torta de brigadeiro vestida para festa de criança.",
+[
+"Massa de chocolate",
+"Brigadeiro feito com ingredientes de qualidade, doce na medida",
+"Confeitos de ótima qualidade, para o toque infantil"
+],
+"Para aniversário infantil: colorida, sem perder o sabor de chocolate."
+],
+"Búlgara": [
+"Uma torta diferente: densa, úmida e sem recheio.",
+[
+"Massa feita com manteiga, ovos e bastante cacau",
+"Lembra um brownie, só que bem mais firme e consistente",
+"Vendida inteira"
+],
+"Para quem quer o chocolate em primeiro plano, com um café do lado."
+],
+"Alemã": [
+"Clássico de biscoito e chocolate, servido gelado.",
+[
+"Camadas de biscoito",
+"Creme de chocolate branco",
+"Cobertura lisa de ganache meio amargo"
+],
+"Para quem gosta de sobremesa gelada e com crocância. Valor sob consulta."
+],
+"Ninho com Nutella": [
+"A combinação preferida de muita gente, feita com os ingredientes originais.",
+[
+"Creme feito com leite Ninho de verdade",
+"Nutella original"
+],
+"Disponível no tamanho de 8 fatias."
+],
+"Quindim": [
+"Nossa torta premiada: Top 10 de Salvador no Concurso de Tortas Correio e Alô Alô Bahia, em 2024.",
+[
+"Massa branca",
+"Recheio cremoso de coco",
+"Duas camadas de quindim feito na casa, com coco fresco"
+],
+"Para quem ama sabor baiano e coco, com o doce na medida."
+],
+"Havaiana": [
+"Fresca e leve, boa para dias quentes.",
+[
+"Massa branca",
+"Três camadas de recheio de coco com abacaxi",
+"Chantilly e coco em fita tostado no forno"
+],
+"Para quem prefere fruta a chocolate."
+],
+"Cheesecake de Morango": [
+"Cheesecake assado, do jeito clássico.",
+[
+"Base crocante de biscoito",
+"Creme de cream cheese assado",
+"Calda de morango por cima"
+],
+"Para quem gosta de um doce cremoso e levemente azedinho. Valor sob consulta."
+],
+"Tapioca": [
+"Um sabor bem baiano, em forma de torta.",
+[
+"Bolo de tapioca",
+"Doce de leite de altíssima qualidade",
+"Coco ralado fresco e creme de coco"
+],
+"Para quem gosta dos sabores da nossa terra."
+],
+"Camarão": [
+"Torta salgada com camarão generoso em cada fatia.",
+[
+"Massa amanteigada feita na casa",
+"Creme de camarão com leite de coco e coentro",
+"Camarão refogado no alho e azeite",
+"Requeijão de alta qualidade por cima"
+],
+"Na loja, também sai a fatia, sozinha ou com a salada de folhas da casa."
+],
+"Sertaneja": [
+"Bem baiana: salgada, com o doce leve da banana-da-terra.",
+[
+"Massa amanteigada feita na casa",
+"Fumeiro refogado com cebola, alho e salsa",
+"Banana-da-terra",
+"Camada generosa de requeijão de alta qualidade"
+],
+"Na loja, também sai a fatia, sozinha ou com a salada de folhas da casa."
+]
 };
 P.forEach(([cat,nome,sub,foto,ilus,sc,sizes,badge],pi)=>{
   const el=document.createElement('article'); el.className='card'; el.dataset.cat=cat;
@@ -357,7 +480,7 @@ render();
 grid.addEventListener('click',e=>{const b=e.target.closest('.infob'); if(!b)return;
   const [cat,nome,sub,foto,ilus,sc]=P[+b.dataset.p];
   const ph=document.getElementById('infoph'); ph.style.backgroundImage=foto?`url('img/${foto}')`:''; ph.hidden=!foto;
-  document.getElementById('infot').textContent=nome; document.getElementById('infotx').textContent=INFO[nome];
+  document.getElementById('infot').textContent=nome; const [ab,li,q]=INFO[nome]; document.getElementById('infotx').textContent=ab; document.getElementById('infoli').innerHTML=li.map(x=>'<li>'+x+'</li>').join(''); document.getElementById('infoq').textContent=q; document.getElementById('infowa').href='https://wa.me/5571996113533?text='+encodeURIComponent('Olá! Tenho uma dúvida sobre a torta '+nome+'.');
   document.getElementById('infosc').innerHTML=b.closest('.card').querySelector('.scales')?.innerHTML||'';
   m.classList.add('on'); document.getElementById('infook').focus();});
 const close=()=>m.classList.remove('on');
